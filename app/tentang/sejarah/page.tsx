@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { IconCalendar, IconMosque } from "@/components/icons";
+import { IconMosque } from "@/components/icons";
 import { ArchFrame } from "@/components/ui/ArchFrame";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
-import { Pill } from "@/components/ui/Pill";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { TextLink } from "@/components/ui/TextLink";
@@ -22,17 +21,12 @@ export default function HistoryPage() {
       <Section tone="green" pattern="star" fade="center">
         <div className="grid items-center gap-14 lg:grid-cols-[1.15fr_0.85fr]">
           <div>
-            <Pill icon={IconCalendar} tone="dark">
-              Sejarah Masjid
-            </Pill>
-            <div className="mt-6">
-              <SectionHeading
-                level={1}
-                title="Sejarah Masjid"
-                titleLight="Syamsul 'Ulum Telkom University."
-                description="Perjalanan berdirinya Masjid Syamsul 'Ulum dari Musholla Ashabul Kahfi pada tahun 1993 hingga diresmikan pada tahun 1996."
-              />
-            </div>
+            <SectionHeading
+              level={1}
+              title="Sejarah Masjid"
+              titleLight="Syamsul 'Ulum Telkom University."
+              description="Perjalanan berdirinya Masjid Syamsul 'Ulum dari Musholla Ashabul Kahfi pada tahun 1993 hingga diresmikan pada tahun 1996."
+            />
             <div className="mt-8 flex flex-wrap gap-3">
               <Button href="/tentang" variant="light">
                 Profil &amp; Visi Misi
@@ -65,39 +59,36 @@ export default function HistoryPage() {
           description="Empat tonggak sejarah pembangunan Masjid Syamsul 'Ulum di kampus Dayeuhkolot, Kabupaten Bandung."
         />
 
-        <ol className="mt-14 space-y-8">
+        <ol className="mt-14 divide-y divide-ink/10 border-t border-ink/10">
           {historyMilestones.map((milestone, idx) => (
-            <li key={milestone.title}>
-              <Card tone={idx % 2 === 0 ? "cream" : "white"} className="p-7 sm:p-10">
-                <div className="grid gap-6 lg:grid-cols-[14rem_1fr] lg:items-start">
-                  <div className="flex items-center gap-4 lg:flex-col lg:items-start">
-                    <span className="shape-window grid h-16 w-14 shrink-0 place-items-end justify-center bg-brand-900 pb-2.5 text-xl font-extrabold text-gold-400">
-                      {idx + 1}
-                    </span>
-                    <div>
-                      <span className="inline-flex rounded-full bg-brand-100 px-3.5 py-1 text-xs font-bold text-brand-900">
-                        {milestone.period}
-                      </span>
-                    </div>
-                  </div>
+            <li
+              key={milestone.title}
+              className="grid gap-6 py-10 lg:grid-cols-[15rem_1fr] lg:gap-12 lg:py-12"
+            >
+              <div className="flex items-center gap-4 lg:flex-col lg:items-start">
+                <span className="shape-window grid h-16 w-14 shrink-0 place-items-end justify-center bg-brand-900 pb-2.5 text-xl font-extrabold tabular-nums text-gold-400">
+                  {idx + 1}
+                </span>
+                <p className="text-sm font-bold tracking-tight tabular-nums text-brand-700">
+                  {milestone.period}
+                </p>
+              </div>
 
-                  <div>
-                    <h2 className="text-2xl font-extrabold tracking-tight text-brand-900 sm:text-3xl">
-                      {milestone.title}
-                    </h2>
-                    <div className="mt-5 space-y-4 text-lg leading-relaxed text-ink/80">
-                      {milestone.paragraphs.map((paragraph) => (
-                        <p key={paragraph}>{paragraph}</p>
-                      ))}
-                    </div>
-                  </div>
+              <div className="max-w-[65ch]">
+                <h2 className="text-2xl font-extrabold tracking-tight text-balance text-brand-900 sm:text-3xl">
+                  {milestone.title}
+                </h2>
+                <div className="mt-5 space-y-4 text-lg leading-relaxed text-ink/80">
+                  {milestone.paragraphs.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
                 </div>
-              </Card>
+              </div>
             </li>
           ))}
         </ol>
 
-        <div className="mt-16">
+        <div className="mt-16 border-t border-ink/10 pt-14">
           <h2 className="text-2xl font-extrabold tracking-tight text-brand-900">
             Dokumentasi <span className="font-light text-brand-700">Masjid Syamsul &apos;Ulum</span>
           </h2>
@@ -113,7 +104,11 @@ export default function HistoryPage() {
                   src={photo.src}
                   alt={photo.alt}
                   fill
-                  sizes={idx < 2 ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 1024px) 33vw, 100vw"}
+                  sizes={
+                    idx < 2
+                      ? "(min-width: 1024px) 50vw, 100vw"
+                      : "(min-width: 1024px) 33vw, 100vw"
+                  }
                   className="object-cover"
                 />
               </div>
@@ -153,7 +148,7 @@ export default function HistoryPage() {
                 </div>
                 <div className="mt-4">
                   <p
-                    className={`text-xs font-semibold ${
+                    className={`text-xs font-semibold tabular-nums ${
                       isCurrent ? "text-gold-400" : "text-brand-700"
                     }`}
                   >

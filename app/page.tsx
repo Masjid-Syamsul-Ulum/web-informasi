@@ -5,8 +5,6 @@ import {
   IconCommunity,
   IconKey,
   IconLocation,
-  IconMosque,
-  IconStar,
 } from "@/components/icons";
 import { ArchFrame } from "@/components/ui/ArchFrame";
 import { ArchRings } from "@/components/ui/ArchRings";
@@ -14,7 +12,6 @@ import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import { InfoRow } from "@/components/ui/InfoRow";
 import { LogoStrip } from "@/components/ui/LogoStrip";
-import { Pill } from "@/components/ui/Pill";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { TextLink } from "@/components/ui/TextLink";
@@ -32,22 +29,20 @@ import { apps } from "@/content/apps";
 import { site } from "@/content/site";
 
 export default function HomePage() {
+  const featuredBodies = autonomousBodies.filter((b) => b.description);
+  const compactBodies = autonomousBodies.filter((b) => !b.description);
+
   return (
     <>
       <Section tone="green" pattern="star" fade="center">
         <div className="grid items-center gap-16 lg:grid-cols-[1.1fr_0.9fr]">
           <div>
-            <Pill icon={IconMosque} tone="dark">
-              Masjid Kampus Telkom University
-            </Pill>
-            <div className="mt-8">
-              <SectionHeading
-                level={1}
-                title={site.tagline.title}
-                titleLight={site.tagline.titleLight}
-                description={profileContent.lead}
-              />
-            </div>
+            <SectionHeading
+              level={1}
+              title={site.tagline.title}
+              titleLight={site.tagline.titleLight}
+              description={profileContent.lead}
+            />
             <div className="mt-10 flex flex-wrap gap-3">
               <Button href="/tentang/sejarah" variant="gold">
                 Sejarah Masjid
@@ -95,44 +90,46 @@ export default function HomePage() {
           <TextLink href="/tentang/sejarah">Baca sejarah lengkap</TextLink>
         </div>
 
-        <div className="mt-14 grid gap-4 md:grid-cols-6">
-          <div className="relative min-h-80 overflow-hidden rounded-card md:col-span-3 md:row-span-2">
+        <div className="mt-14 grid gap-4 lg:grid-cols-2">
+          <div className="relative min-h-96 overflow-hidden rounded-card">
             <Image
               src="/images/msu-facade.jpg"
               alt="Fasad Masjid Syamsul Ulum Telkom University"
               fill
-              sizes="(min-width: 768px) 50vw, 100vw"
+              sizes="(min-width: 1024px) 50vw, 100vw"
               className="object-cover"
             />
-            <div className="absolute inset-0 bg-linear-to-t from-brand-950/90 via-brand-950/30 to-transparent" />
+            <div className="absolute inset-0 bg-linear-to-t from-brand-950/95 via-brand-950/35 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 p-8 text-white">
-              <Pill icon={IconCalendar} tone="dark">
-                Sejarah Singkat
-              </Pill>
-              <p className="mt-4 text-2xl leading-snug font-extrabold tracking-tight">
-                Dari Musholla Ashabul Kahfi (1993) hingga Masjid Syamsul &apos;Ulum.
+              <p className="text-sm font-semibold text-gold-400">1993 – 1996</p>
+              <p className="mt-2 max-w-lg text-2xl leading-snug font-extrabold tracking-tight sm:text-3xl">
+                Dari Musholla Ashabul Kahfi hingga Masjid Syamsul &apos;Ulum.
               </p>
-              <p className="mt-2 text-sm text-white/80">
+              <p className="mt-3 max-w-[60ch] text-sm leading-relaxed text-white/85">
                 {historyMilestones[3].paragraphs[1]}
               </p>
             </div>
           </div>
 
-          {profileContent.highlights.map((item, idx) => (
-            <Card
-              key={item.label}
-              tone={idx === 0 ? "gold" : idx === 1 ? "cream" : "mint"}
-              pattern={idx === 2 ? "arches" : undefined}
-              fade={idx === 2 ? "bottom" : undefined}
-              className={idx === 2 ? "md:col-span-3" : "md:col-span-3 lg:col-span-1"}
-            >
-              <p className="text-4xl font-extrabold tracking-[-0.04em] text-brand-950 sm:text-5xl">
-                {item.value}
-              </p>
-              <p className="mt-3 font-bold text-brand-900">{item.label}</p>
-              <p className="mt-1 text-sm text-ink/75">{item.detail}</p>
-            </Card>
-          ))}
+          <div className="grid gap-4 sm:grid-cols-2">
+            {profileContent.highlights.map((item, idx) => (
+              <Card
+                key={item.label}
+                tone={idx === 0 ? "gold" : idx === 1 ? "cream" : "mint"}
+                pattern={idx === 2 ? "arches" : undefined}
+                fade={idx === 2 ? "bottom" : undefined}
+                className={`flex flex-col justify-between ${idx === 2 ? "sm:col-span-2" : ""}`}
+              >
+                <p className="text-4xl font-extrabold tracking-[-0.04em] tabular-nums text-brand-950 sm:text-5xl">
+                  {item.value}
+                </p>
+                <div className="mt-6">
+                  <p className="font-bold text-brand-900">{item.label}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-ink/75">{item.detail}</p>
+                </div>
+              </Card>
+            ))}
+          </div>
         </div>
       </Section>
 
@@ -151,10 +148,10 @@ export default function HomePage() {
         <div className="mt-12 grid gap-6 lg:grid-cols-3">
           <Card tone="green" pattern="star" className="flex flex-col justify-between">
             <div>
-              <Pill icon={IconStar} tone="dark">
+              <p className="text-xs font-semibold tracking-wider text-gold-400 uppercase">
                 Pengurus Harian
-              </Pill>
-              <div className="mt-6 flex items-center gap-4">
+              </p>
+              <div className="mt-5 flex items-center gap-4">
                 <div className="relative size-20 shrink-0 overflow-hidden rounded-2xl bg-white/10 ring-2 ring-gold-400/60">
                   <Image
                     src={structureInfo.executiveChair.photo.src}
@@ -182,8 +179,8 @@ export default function HomePage() {
             <Card key={board.title} tone="white" className="flex flex-col justify-between">
               <div>
                 <p className="text-sm font-semibold text-brand-700">{board.title}</p>
-                <div className="mt-4 space-y-4">
-                  <div className="flex items-center gap-3.5">
+                <div className="mt-5 divide-y divide-ink/10">
+                  <div className="flex items-center gap-3.5 pb-4">
                     <div className="relative size-14 shrink-0 overflow-hidden rounded-2xl bg-brand-100">
                       <Image
                         src={board.chairPhoto.src}
@@ -200,7 +197,7 @@ export default function HomePage() {
                       </p>
                     </div>
                   </div>
-                  <div className="flex items-center gap-3.5">
+                  <div className="flex items-center gap-3.5 pt-4">
                     <div className="relative size-14 shrink-0 overflow-hidden rounded-2xl bg-brand-100">
                       <Image
                         src={board.secretaryPhoto.src}
@@ -230,12 +227,12 @@ export default function HomePage() {
           {divisions.map((division) => (
             <Card key={division.name} tone="white" className="flex flex-col justify-between p-6">
               <div>
-                <p className="text-xs font-semibold text-brand-700">
+                <p className="text-xs font-semibold tabular-nums text-brand-700">
                   {division.units.length} Unit
                 </p>
                 <p className="mt-1 font-bold leading-snug text-brand-900">{division.name}</p>
               </div>
-              <div className="mt-4 flex items-center gap-3 border-t border-ink/10 pt-3">
+              <div className="mt-5 flex items-center gap-3 border-t border-ink/10 pt-4">
                 <div className="relative size-11 shrink-0 overflow-hidden rounded-xl bg-brand-100">
                   <Image
                     src={division.chairPhoto.src}
@@ -288,12 +285,12 @@ export default function HomePage() {
           <IconCommunity className="hidden size-12 text-brand-900 lg:block" />
         </div>
 
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {autonomousBodies.map((body) => (
-            <Card key={body.name} tone="cream" className="flex flex-col justify-between p-6">
+        <div className="mt-12 grid gap-6 lg:grid-cols-3">
+          {featuredBodies.map((body) => (
+            <Card key={body.name} tone="cream" className="flex flex-col justify-between p-7">
               <div>
                 {body.logo && (
-                  <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-white p-2.5 ring-1 ring-ink/[0.06]">
+                  <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl bg-white p-2.5 ring-1 ring-ink/[0.06]">
                     <Image
                       src={body.logo.src}
                       alt={body.logo.alt}
@@ -303,14 +300,34 @@ export default function HomePage() {
                     />
                   </div>
                 )}
-                <p className="text-lg font-bold text-brand-900">{body.name}</p>
-                {body.description && (
-                  <p className="mt-2 line-clamp-3 text-sm text-ink/70">{body.description}</p>
-                )}
+                <p className="text-lg font-bold leading-snug text-brand-900">{body.name}</p>
+                <p className="mt-2.5 text-sm leading-relaxed text-ink/75">{body.description}</p>
               </div>
             </Card>
           ))}
         </div>
+
+        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {compactBodies.map((body) => (
+            <li
+              key={body.name}
+              className="flex items-center gap-4 rounded-3xl bg-cream/70 px-5 py-4 ring-1 ring-ink/[0.06]"
+            >
+              {body.logo && (
+                <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-white p-2 ring-1 ring-ink/[0.06]">
+                  <Image
+                    src={body.logo.src}
+                    alt={body.logo.alt}
+                    width={body.logo.width}
+                    height={body.logo.height}
+                    className="max-h-8 w-auto object-contain"
+                  />
+                </div>
+              )}
+              <p className="text-sm font-bold leading-snug text-brand-900">{body.name}</p>
+            </li>
+          ))}
+        </ul>
 
         <div className="mt-16 border-t border-ink/10 pt-12">
           <LogoStrip logos={wajihahLogos} />
