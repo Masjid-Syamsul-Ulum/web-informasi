@@ -518,7 +518,7 @@ export const autonomousBodies: AutonomousBody[] = [
   {
     name: "LDK Al Fath Telkom University",
     shortName: "LDK Al-Fath",
-    summary: "Dakwah kampus oleh mahasiswa.",
+    summary: "Lembaga dakwah kampus sejak 2013.",
     description:
       "Lembaga Dakwah Kampus tingkat universitas di Telkom University, Bandung, yang berdiri pada 28 November 2013 dari gabungan empat LDK institusi sebelumnya (SKI IT Telkom, Gamus IM Telkom, L-Syami Politeknik Telkom, dan KISI STISI Telkom).",
     logo: {
@@ -531,7 +531,7 @@ export const autonomousBodies: AutonomousBody[] = [
   {
     name: "Badan Mentoring (BM)",
     shortName: "Badan Mentoring",
-    summary: "Kelompok mentoring untuk mahasiswa.",
+    summary: "Pembinaan keislaman melalui mentoring.",
     logo: {
       src: "/images/logos/badan-mentoring.png",
       alt: "Logo Badan Mentoring",
@@ -542,7 +542,7 @@ export const autonomousBodies: AutonomousBody[] = [
   {
     name: "Madrasah Qur'an (MQ) Syamsul 'Ulum",
     shortName: "MQSU",
-    summary: "Belajar membaca Al-Qur'an.",
+    summary: "Madrasah Al-Qur'an Syamsul 'Ulum.",
     logo: {
       src: "/images/logos/mqsu.png",
       alt: "Logo Madrasah Qur'an Syamsul 'Ulum",
@@ -553,7 +553,7 @@ export const autonomousBodies: AutonomousBody[] = [
   {
     name: "PRISMA (Pembinaan Remaja Islam Siswa Menengah)",
     shortName: "PRISMA",
-    summary: "Pembinaan remaja sekolah menengah.",
+    summary: "Pembinaan remaja Islam siswa menengah.",
     logo: {
       src: "/images/logos/prisma.png",
       alt: "Logo PRISMA",
@@ -564,7 +564,7 @@ export const autonomousBodies: AutonomousBody[] = [
   {
     name: "MDT Mentari Ilmu",
     shortName: "MDT Mentari Ilmu",
-    summary: "Madrasah diniyah untuk anak-anak.",
+    summary: "Pendidikan diniyah untuk anak-anak.",
     logo: {
       src: "/images/logos/ilmy.png",
       alt: "Logo MDT Mentari Ilmu (ILMY)",
@@ -575,7 +575,7 @@ export const autonomousBodies: AutonomousBody[] = [
   {
     name: "LAZIS Syamsul Ulum (LAZISSU)",
     shortName: "LAZISSU",
-    summary: "Zakat, infak, sedekah, dan wakaf.",
+    summary: "Lembaga amil zakat sejak 2012.",
     description:
       "Lembaga Amil Zakat yang berdiri sejak tahun 2012 dan berfokus pada penguatan nilai-nilai pendidikan, sosial, serta pemberdayaan umat sesuai prinsip syariah. Pada tahun 2025 resmi menjadi Lembaga Amil Zakat skala Provinsi.",
     logo: {
