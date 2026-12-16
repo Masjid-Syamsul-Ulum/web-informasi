@@ -22,10 +22,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="id" className={`${jakarta.variable} h-full antialiased`}>
+    <html lang="id" data-scroll-behavior="smooth" className={`${jakarta.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-cream font-sans text-ink">
         <SiteHeader siteName={site.name} items={navigation} />
-        <main className="flex-1 [&>section:first-child]:pt-36 sm:[&>section:first-child]:pt-44">{children}</main>
+        <main className="flex-1 [&>section:first-child:not([data-hero])]:pt-36 sm:[&>section:first-child:not([data-hero])]:pt-44">{children}</main>
         <SiteFooter site={site} navigation={navigation} apps={apps} />
       </body>
     </html>

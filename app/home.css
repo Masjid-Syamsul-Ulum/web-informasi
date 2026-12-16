@@ -1,0 +1,1008 @@
+/* Gerak dan cahaya khusus beranda. Warna dasar tetap dari token di globals.css. */
+
+/* Judul section: pasangan tebal dan tipis */
+
+.display {
+  font-size: clamp(2.6rem, 6.4vw, 6.75rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+
+  & > span {
+    font-weight: 200;
+    letter-spacing: -0.04em;
+  }
+}
+
+/* Hero */
+
+.hero-wordmark {
+  font-size: 13.65cqw;
+  font-weight: 800;
+  line-height: 0.82;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: transparent;
+  background: linear-gradient(#fff 16%, rgb(255 255 255 / 0.3) 84%) text;
+
+  & span:last-child {
+    font-weight: 200;
+    letter-spacing: -0.035em;
+  }
+
+  @media (width < 48rem) {
+    font-size: 22.4cqw;
+    line-height: 0.88;
+    white-space: normal;
+
+    & span:last-child {
+      display: block;
+    }
+  }
+}
+
+.sun {
+  background: var(--color-sunlight);
+  box-shadow:
+    0 0 12px 3px rgb(255 214 140 / 0.9),
+    0 0 48px 14px rgb(242 180 65 / 0.45);
+}
+
+/* Fasad tujuh lembaga. --lamp adalah letak lampu (0 sampai 6, sesuai urutan jendela).
+   Terang tiap jendela, tiang, dinding, dan rangka atap dihitung dari jaraknya ke lampu. */
+
+@property --lamp {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: -4;
+}
+
+@property --y {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 50%;
+}
+
+.facade {
+  --y: 50%;
+  --gap: clamp(0.75rem, 2.5vw, 3rem);
+  --roof: clamp(4rem, 7vw, 8.5rem);
+  --x: calc(7% + var(--lamp) * 14.33%);
+  position: relative;
+  isolation: isolate;
+  clip-path: inset(0 -100vw -100vh);
+  transition: --lamp 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.facade-wall,
+.facade-roof {
+  pointer-events: none;
+}
+
+.facade-wall {
+  position: absolute;
+  inset: 0.75rem calc(50% - 50vw) -22%;
+  z-index: -1;
+  background:
+    radial-gradient(17% 44% at var(--x) var(--y), rgb(255 214 150 / 0.3), transparent),
+    radial-gradient(38% 74% at var(--x) var(--y), rgb(236 128 44 / 0.26), transparent),
+    linear-gradient(rgb(17 52 38), rgb(11 37 27));
+  mask-image: linear-gradient(90deg, transparent, #000 22%, #000 78%, transparent), linear-gradient(#000 58%, transparent);
+  mask-composite: intersect;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("/shapes/grain.svg");
+    opacity: 0.07;
+  }
+}
+
+.facade-roof {
+  position: absolute;
+  inset: 0 calc(50% - 50vw) auto;
+  height: clamp(5rem, 11.5vw, 13rem);
+  color: var(--color-night);
+
+  & > svg {
+    position: absolute;
+    inset: -1px 0 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  & > span {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(26% 130% at var(--x) 60%, rgb(255 196 104 / 0.85), rgb(160 196 172 / 0.2));
+    mask: url("/shapes/canopy.svg") center / 100% 100% no-repeat;
+  }
+}
+
+.facade-windows {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--gap);
+  width: min(100%, 168svh);
+  margin-inline: auto;
+  padding-top: var(--roof);
+
+  & > li {
+    --d: max(var(--lamp) - var(--i), var(--i) - var(--lamp));
+    --level: clamp(0.1, 1 - var(--d) * 0.36, 1);
+    position: relative;
+    flex: 1;
+  }
+
+  & > li[data-large] {
+    flex: 1.72;
+  }
+
+  /* Dua tiang krem yang membagi fasad menjadi tiga ruas */
+  & > li:nth-child(3)::before,
+  & > li:nth-child(5)::after {
+    content: "";
+    position: absolute;
+    inset-block: calc(-1 * var(--roof) - 3vw) -4rem;
+    width: 12px;
+    z-index: -1;
+    background: linear-gradient(90deg, rgb(255 230 184 / 0.5), rgb(255 230 184 / 0.22));
+    opacity: calc(0.25 + var(--level));
+    mask-image: linear-gradient(#000 70%, transparent);
+  }
+
+  & > li:nth-child(3)::before {
+    left: calc(var(--gap) / -2 - 6px);
+  }
+
+  & > li:nth-child(5)::after {
+    right: calc(var(--gap) / -2 - 6px);
+  }
+}
+
+.window {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 100 / 226;
+  cursor: pointer;
+  outline: none;
+
+  [data-large] > & {
+    aspect-ratio: 200 / 340;
+  }
+}
+
+.window-glass {
+  position: absolute;
+  inset: 11% 17% 13%;
+  display: grid;
+  place-items: end center;
+  padding-bottom: 22%;
+  clip-path: polygon(0 100%, 0 18%, 50% 0, 100% 18%, 100% 100%);
+  background: radial-gradient(95% 62% at 50% 72%, #fff9ea 0, #ffe4ab 40%, #f2ac4c 76%, #b86d22 100%);
+  filter: brightness(calc(0.14 + 0.92 * var(--level))) saturate(calc(0.7 + 0.4 * var(--level)));
+
+  [data-large] > .window > & {
+    inset: 9% 13.5% 23.5%;
+    padding-bottom: 13%;
+    clip-path: polygon(0 100%, 0 29%, 50% 0, 100% 29%, 100% 100%);
+  }
+}
+
+.window-logo {
+  width: 78%;
+  height: auto;
+  max-height: 44%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+
+  [data-large] & {
+    width: 66%;
+  }
+}
+
+.window-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  /* Kaki bingkai memudar ke dinding, seperti lis yang turun ke bagian gedung yang gelap */
+  mask: linear-gradient(#000 88%, transparent) 50% 100% / 120% 104% no-repeat;
+
+  [data-large] & {
+    mask-image: linear-gradient(#000 78%, transparent 99%);
+  }
+
+  & .lattice {
+    stroke: #1d0e06;
+    stroke-opacity: 0.8;
+  }
+
+  & .moulding {
+    stroke: color-mix(in oklab, #123223, #ffe6b8 calc(14% + 70% * var(--level)));
+  }
+
+  .window:focus-visible & .moulding {
+    stroke: var(--color-gold-400);
+  }
+}
+
+@media (width < 48rem) {
+  /* HP: jendela besar di lantai atas, jendela kecil di lantai bawah */
+  .facade {
+    --y: 36%;
+    transition-property: --lamp, --y;
+
+    &[data-floor="2"] {
+      --y: 72%;
+    }
+  }
+
+  .facade-wall {
+    background:
+      radial-gradient(42% 24% at var(--x) var(--y), rgb(255 214 150 / 0.34), transparent),
+      radial-gradient(90% 46% at var(--x) var(--y), rgb(236 128 44 / 0.26), transparent),
+      linear-gradient(rgb(17 52 38), rgb(11 37 27));
+  }
+
+  .facade-windows {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 1.5rem 0.75rem;
+
+    & > li {
+      grid-column: span 3;
+    }
+
+    & > li[data-large] {
+      grid-column: span 4;
+      order: -1;
+    }
+
+    & > li::before,
+    & > li::after {
+      display: none;
+    }
+  }
+}
+
+/* Fajar 1993 sampai 1996. Tanpa dukungan scroll-driven animation atau saat gerak dikurangi,
+   adegan ini tampil diam: hari sudah terang, gedung sudah berdiri, dan keempat tahun berjajar. */
+
+.origin,
+.rooms {
+  --art: min(62vw, 104svh);
+  --ground: max(8.75rem, 15svh);
+
+  @media (max-aspect-ratio: 3/4) {
+    --art: 112vw;
+    --ground: 25svh;
+  }
+}
+
+.origin {
+  position: relative;
+  color: var(--color-brand-950);
+}
+
+.origin-stage {
+  position: relative;
+  height: max(100svh, 36rem);
+  overflow: clip;
+  background: var(--color-cream);
+}
+
+.origin-sky {
+  position: absolute;
+  inset: auto 0 0;
+  height: 420%;
+  background: linear-gradient(
+    in oklab,
+    var(--color-night) 0,
+    var(--color-night) 22%,
+    #07261e 31%,
+    #14463f 41%,
+    #4f6f72 50%,
+    #b98a80 57.5%,
+    #eca45f 65%,
+    #f8cb85 73%,
+    #fbe8c4 82%,
+    var(--color-cream) 92%
+  );
+}
+
+/* Langit di atas cakrawala: matahari terpotong tepat di garis tanah */
+.origin-horizon {
+  position: absolute;
+  inset: 0 0 calc(var(--ground) + 0.5rem);
+  overflow: clip;
+}
+
+.origin-sun {
+  position: absolute;
+  left: 50%;
+  top: 9svh;
+  width: 34vmin;
+  aspect-ratio: 1;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 60%, #fffaf0, #ffe7b0 60%, #fbc766);
+  box-shadow:
+    0 0 8vmin 2vmin rgb(255 226 160 / 0.7),
+    0 0 34vmin 16vmin rgb(250 190 100 / 0.4);
+}
+
+.origin-year {
+  position: absolute;
+  inset: auto 0 calc(var(--ground) + 0.18 * var(--art));
+  display: none;
+  justify-content: center;
+  font-size: min(33vw, 62svh);
+  font-weight: 800;
+  line-height: 0.86;
+  letter-spacing: -0.07em;
+  color: rgb(255 255 255 / 0.9);
+  mix-blend-mode: soft-light;
+
+  @media (max-aspect-ratio: 3/4) {
+    font-size: 44vw;
+  }
+}
+
+.origin-digit {
+  height: 0.86em;
+  overflow: clip;
+
+  & > span {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+.origin-building {
+  position: absolute;
+  bottom: var(--ground);
+  left: 50%;
+  width: var(--art);
+  aspect-ratio: 2632 / 1394;
+  translate: -50% 0;
+}
+
+.origin-day {
+  mask: linear-gradient(#000 46%, transparent 54%) 0 0 / 100% 220% no-repeat;
+}
+
+.origin-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.origin-steps {
+  position: absolute;
+  inset: auto 0 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25rem 2.5rem;
+  padding-inline: 1.25rem;
+}
+
+.origin-step-year {
+  font-weight: 800;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (height >= 30rem) {
+    .origin {
+      --story: 240svh;
+      --leave: 100svh;
+      /* Titik baca adegan sejarah: ujung cerita, saat 1996 */
+      --enter: var(--story);
+      --hold: 0svh;
+      height: calc(100lvh + var(--story) + var(--leave));
+      view-timeline: --origin block;
+    }
+
+    .origin-stage {
+      position: sticky;
+      top: 0;
+      height: 100lvh;
+      background: var(--color-night);
+    }
+
+    .origin-sky,
+    .origin-sun,
+    .origin-room,
+    .origin-pillars > rect,
+    .origin-dusk,
+    .origin-day,
+    .origin-digit > span,
+    .origin-steps > li {
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --origin;
+      animation-range: contain 0% contain var(--story);
+    }
+
+    .origin-sky {
+      animation-name: dawn;
+    }
+
+    .origin-sun {
+      animation-name: sunrise;
+    }
+
+    .origin-room {
+      animation-name: room;
+    }
+
+    .origin-pillars > rect {
+      transform-box: fill-box;
+      transform-origin: bottom;
+      animation-name: pillar;
+      /* Tiang tengah lebih dulu, lalu menyusul ke samping */
+      animation-range: contain calc(var(--story) * (0.2 + var(--i) * 0.022)) contain calc(var(--story) * (0.34 + var(--i) * 0.022));
+    }
+
+    .origin-dusk {
+      animation-name: build;
+    }
+
+    .origin-day {
+      animation-name: daylight;
+    }
+
+    .origin-year {
+      display: flex;
+    }
+
+    .origin-digit > span {
+      animation-name: roll;
+    }
+
+    .origin-steps {
+      inset: calc(100% - var(--ground) + 1.25rem) 0 auto;
+      display: grid;
+      justify-items: center;
+      padding: 0;
+
+      & > li {
+        grid-area: 1 / 1;
+        font-size: clamp(1.35rem, 2.5vw, 2.5rem);
+        font-weight: 300;
+        letter-spacing: -0.02em;
+        text-align: center;
+
+        & a {
+          font-size: 1rem;
+          letter-spacing: 0;
+        }
+
+        animation-name: caption;
+        animation-range: contain calc(var(--story) * var(--i) / 4) contain calc(var(--story) * (var(--i) + 1) / 4);
+      }
+
+      & > li:nth-child(-n + 2) {
+        color: #fff;
+      }
+
+      & > li:last-child {
+        animation-name: caption-stay;
+      }
+    }
+
+    .origin-step-year {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+}
+
+@keyframes dawn {
+  from {
+    transform: translateY(76.19%);
+  }
+}
+
+@keyframes sunrise {
+  from {
+    translate: -50% 82svh;
+  }
+
+  34% {
+    translate: -50% 62svh;
+  }
+}
+
+@keyframes room {
+  0%,
+  30% {
+    opacity: 1;
+  }
+
+  46%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes pillar {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes build {
+  0%,
+  47% {
+    clip-path: inset(100% -5% 0);
+  }
+
+  66%,
+  100% {
+    clip-path: inset(-5% -5% 0);
+  }
+}
+
+@keyframes daylight {
+  0%,
+  66% {
+    mask-position: 0 100%;
+  }
+
+  92%,
+  100% {
+    mask-position: 0 0;
+  }
+}
+
+@keyframes roll {
+  0%,
+  22% {
+    transform: none;
+  }
+
+  29%,
+  47% {
+    transform: translateY(-25%);
+  }
+
+  54%,
+  72% {
+    transform: translateY(-50%);
+  }
+
+  79%,
+  100% {
+    transform: translateY(-75%);
+  }
+}
+
+@keyframes caption {
+  0%,
+  100% {
+    opacity: 0;
+    translate: 0 0.6em;
+  }
+
+  18%,
+  84% {
+    opacity: 1;
+    translate: none;
+  }
+
+  100% {
+    translate: 0 -0.6em;
+  }
+}
+
+@keyframes caption-stay {
+  0% {
+    opacity: 0;
+    translate: 0 0.6em;
+  }
+
+  30%,
+  100% {
+    opacity: 1;
+    translate: none;
+  }
+}
+
+/* Adegan berlapis: tiap adegan menempel di layar, lalu adegan berikutnya terbuka di atasnya.
+   --enter = guliran saat terbuka, --hold = saat isinya dibaca, --leave = --enter milik adegan sesudahnya.
+   Tanpa dukungan atau saat gerak dikurangi, adegan tampil berurutan seperti section biasa. */
+
+.scene {
+  position: relative;
+}
+
+/* Titik gulir saat isi adegan terbaca penuh: dipakai tautan #ruang dan fokus keyboard (SceneFocus) */
+.scene-anchor {
+  position: absolute;
+  top: 0;
+}
+
+.scene-stage {
+  position: relative;
+  height: max(100svh, 40rem);
+  overflow: clip;
+  background: var(--color-night);
+  color: #fff;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (height >= 30rem) {
+    .scene {
+      --enter: 70svh;
+      --hold: 60svh;
+      --leave: 70svh;
+      --arrive: 0.6;
+      height: calc(100lvh + var(--enter) + var(--hold) + var(--leave));
+      margin-top: calc(-100lvh - var(--enter));
+      view-timeline: --scene block;
+      /* Pembungkusnya menumpuk di atas adegan sebelumnya, jadi hanya panggungnya yang menerima klik */
+      pointer-events: none;
+    }
+
+    .scene-stage {
+      pointer-events: auto;
+      position: sticky;
+      top: 0;
+      /* lvh, bukan svh: saat bilah alamat HP menyusut, tidak ada celah di bawah panggung */
+      height: 100lvh;
+    }
+
+    .scene-anchor {
+      top: calc(var(--enter) + var(--hold) * 0.5);
+    }
+
+    .scene-dissolve {
+      animation: dissolve linear both;
+      animation-timeline: --scene;
+      animation-range: contain 0% contain var(--enter);
+    }
+
+    /* Teks muncul setelah fotonya jelas, dan hilang sebelum adegan berikutnya datang */
+    .scene-copy {
+      animation-name: settle, leave;
+      animation-timing-function: linear;
+      animation-fill-mode: both, forwards;
+      animation-timeline: --scene;
+      animation-range:
+        contain calc(var(--enter) * var(--arrive)) contain calc(var(--enter) * (var(--arrive) + 0.45)),
+        contain calc(var(--enter) + var(--hold)) contain calc(var(--enter) + var(--hold) + var(--leave) * 0.4);
+    }
+  }
+}
+
+/* Dipotong habis sebelum mulai, supaya panggung yang belum terlihat tidak menghalangi klik di bawahnya */
+@keyframes dissolve {
+  from {
+    opacity: 0;
+    clip-path: inset(100%);
+  }
+
+  1%,
+  to {
+    clip-path: inset(0);
+  }
+}
+
+/* Ruang: jendela tengah gedung membesar sampai memenuhi layar.
+   Angka 0.017 sampai 0.222 adalah letak kaca jendela itu pada ilustrasi gedung, sebagai bagian dari lebarnya. */
+
+.rooms-list {
+  min-width: min(100%, 22rem);
+  font-size: clamp(1.6rem, 3vw, 3rem);
+  line-height: 1.28;
+  letter-spacing: -0.03em;
+
+  & a {
+    display: flex;
+    justify-content: space-between;
+    gap: 1.5rem;
+    align-items: baseline;
+    font-weight: 200;
+    outline: none;
+    transition:
+      font-weight 0.45s cubic-bezier(0.2, 0.7, 0.2, 1),
+      opacity 0.3s;
+  }
+
+  & small {
+    font-size: 1rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    opacity: 0.85;
+    transition: color 0.3s;
+  }
+
+  & a:is(:hover, :focus-visible) {
+    font-weight: 800;
+
+    & small {
+      color: var(--color-gold-400);
+      opacity: 1;
+    }
+  }
+
+  &:has(a:is(:hover, :focus-visible)) a:not(:hover, :focus-visible) {
+    opacity: 0.5;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (height >= 30rem) {
+    .rooms {
+      --enter: 100svh;
+      --hold: 70svh;
+      --arrive: 0.9;
+      --cy: calc(100% - var(--ground) - 0.1945 * var(--art));
+    }
+
+    .rooms-stage {
+      animation: through-window linear both;
+      animation-timeline: --scene;
+      animation-range: contain 0% contain var(--enter);
+    }
+
+    .rooms-photo {
+      animation: step-inside linear both;
+      animation-timeline: --scene;
+      animation-range: contain 0% contain calc(var(--enter) + var(--hold));
+    }
+
+    /* Kamera mendekat ke jendela yang sama, selaras dengan through-window */
+    .origin-building {
+      transform-origin: 50% calc(100% - 0.1945 * var(--art));
+      animation: approach linear both;
+      animation-timeline: --origin;
+      animation-range: contain var(--story) contain calc(var(--story) + var(--leave));
+    }
+
+    .origin-year,
+    .origin-steps {
+      animation: leave linear both;
+      animation-timeline: --origin;
+      animation-range: contain calc(var(--story) + 4svh) contain calc(var(--story) + 34svh);
+    }
+  }
+}
+
+/* 78 kali pembesaran dengan laju tetap, supaya terasa seperti berjalan mendekat */
+@keyframes through-window {
+  from {
+    opacity: 0;
+    clip-path: polygon(
+      calc(50% - 0.0175 * var(--art)) calc(var(--cy) + 0.028 * var(--art)),
+      calc(50% - 0.0175 * var(--art)) calc(var(--cy) - 0.0137 * var(--art)),
+      50% calc(var(--cy) - 0.028 * var(--art)),
+      calc(50% + 0.0175 * var(--art)) calc(var(--cy) - 0.0137 * var(--art)),
+      calc(50% + 0.0175 * var(--art)) calc(var(--cy) + 0.028 * var(--art))
+    );
+    animation-timing-function: linear(0, 0.0071, 0.0181, 0.035, 0.0612, 0.1017, 0.1643, 0.2611, 0.4108, 0.6422, 1);
+  }
+
+  1% {
+    opacity: 1;
+  }
+
+  to {
+    clip-path: polygon(
+      calc(50% - 1.365 * var(--art)) calc(var(--cy) + 2.184 * var(--art)),
+      calc(50% - 1.365 * var(--art)) calc(var(--cy) - 1.0686 * var(--art)),
+      50% calc(var(--cy) - 2.184 * var(--art)),
+      calc(50% + 1.365 * var(--art)) calc(var(--cy) - 1.0686 * var(--art)),
+      calc(50% + 1.365 * var(--art)) calc(var(--cy) + 2.184 * var(--art))
+    );
+  }
+}
+
+@keyframes approach {
+  from {
+    transform: none;
+    animation-timing-function: linear(0, 0.031, 0.0697, 0.1178, 0.1775, 0.2517, 0.3442, 0.459, 0.6019, 0.7791, 1);
+  }
+
+  25% {
+    opacity: 1;
+  }
+
+  50%,
+  to {
+    opacity: 0;
+    transform: scale(8.83);
+  }
+}
+
+@keyframes step-inside {
+  from {
+    scale: 1.4;
+  }
+}
+
+@keyframes leave {
+  to {
+    opacity: 0;
+  }
+}
+
+/* Kajian: jam 16.30 sebagai cahaya yang jatuh di lantai plaza */
+
+.kajian-dusk {
+  background: linear-gradient(rgb(255 150 50 / 0.5), rgb(255 190 90 / 0.15) 60%, rgb(120 50 10 / 0.45));
+  mix-blend-mode: soft-light;
+}
+
+.kajian-shade {
+  background: radial-gradient(60% 90% at 0 25%, var(--color-dusk), transparent);
+  opacity: 0.85;
+
+  @media (max-aspect-ratio: 1) {
+    background: linear-gradient(var(--color-dusk) 22%, transparent 66%);
+  }
+}
+
+.kajian-time {
+  position: absolute;
+  left: 50%;
+  bottom: 5svh;
+  font-size: max(22vw, 9.5rem);
+  font-weight: 800;
+  line-height: 0.74;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+  color: #ffdf9e;
+  mix-blend-mode: overlay;
+  filter: blur(1px);
+  transform-origin: 50% 100%;
+  transform: translateX(-50%) perspective(2.9em) rotateX(56deg);
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (height >= 30rem) {
+    .kajian-time {
+      animation: sun-moves linear both;
+      animation-timeline: --scene;
+      animation-range: contain calc(var(--enter) * 0.5) contain calc(var(--enter) + var(--hold) + var(--leave));
+    }
+  }
+}
+
+/* Cahaya masuk miring, lalu memanjang saat matahari turun */
+@keyframes sun-moves {
+  from {
+    opacity: 0;
+    transform: translateX(-38%) perspective(2.9em) rotateX(64deg) skewX(-24deg);
+  }
+
+  30% {
+    opacity: 1;
+  }
+
+  to {
+    transform: translateX(-56%) perspective(2.9em) rotateX(50deg) skewX(10deg);
+  }
+}
+
+/* Penutup: huruf merapat seperti saf */
+
+.closing-title {
+  font-size: clamp(3.25rem, 11.5vw, 13rem);
+  line-height: 0.95;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+
+  & strong {
+    font-weight: 800;
+  }
+
+  & > span {
+    font-weight: 200;
+  }
+
+  & span {
+    display: inline-block;
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (height >= 30rem) {
+    .closing {
+      --hold: 70svh;
+      --leave: 0svh;
+    }
+
+    .closing-title :is(strong, span) > span {
+      animation: close-ranks linear both;
+      animation-timeline: --scene;
+      animation-range: contain calc(var(--enter) * 0.5) contain calc(var(--enter) + var(--hold) * 0.75);
+    }
+  }
+}
+
+@keyframes close-ranks {
+  from {
+    transform: translateX(calc(var(--i) * 0.28em));
+  }
+}
+
+.caption-in {
+  animation: settle 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .facade {
+    transition: none;
+  }
+
+  .caption-in {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Pembuka, sekali saat halaman dibuka: lampu menyala, nama naik dari air, matahari berjalan ke jam sekarang */
+  .hero-photo {
+    animation: lights-on 2.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .hero-wordmark {
+    animation: rise 1.5s 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .hero-settle {
+    animation: settle 1s 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .sun-trail {
+    animation: travel 2.2s 0.6s cubic-bezier(0.65, 0, 0.2, 1) both;
+  }
+
+  @supports (animation-timeline: view()) {
+    .hero-drift {
+      animation: drift linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 100svh;
+    }
+  }
+}
+
+@keyframes lights-on {
+  from {
+    filter: brightness(0.2) saturate(0.7);
+    scale: 1.08;
+  }
+}
+
+@keyframes rise {
+  from {
+    translate: 0 102%;
+  }
+}
+
+@keyframes travel {
+  from {
+    width: 0;
+  }
+}
+
+@keyframes drift {
+  to {
+    translate: 0 14%;
+    filter: brightness(0.35);
+  }
+}
