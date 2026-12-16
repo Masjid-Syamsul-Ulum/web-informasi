@@ -4,9 +4,13 @@ Acuan visual untuk semua halaman. Contoh hidup setiap bagian ada di `/komponen`.
 
 ## Karakter
 
-Web brand untuk masjid kampus: bersih, hangat, dan berani di komposisi. Bersih bukan berarti kosong. Latar diberi pola atau warna, gambar diberi bentuk, dan teks dibuat pendek. Ceritakan lewat foto, bentuk, dan susunan, bukan lewat paragraf panjang.
+Web brand untuk masjid kampus: minimalis, hangat, dan sinematik. Prinsip utamanya **sedikit bicara, banyak memperlihatkan**.
 
-Referensi gaya: landing page islamic center dengan latar pola geometris, bingkai gambar berbentuk lengkung, card yang tidak seragam, dan aksen hangat. Bentuk khasnya diambil dari gedung MSU sendiri.
+- **Satu layar, satu visual, satu kalimat.** Judul paling banyak enam kata. Kalau sebuah section butuh paragraf, kemungkinan besar isinya milik halaman lain.
+- **Visualnya milik MSU.** Foto asli masjid, jendela, kanopi, dan garis gedungnya. Bukan foto stok atau ilustrasi yang bisa dipakai masjid mana saja.
+- **Minimalis bukan polos.** Setiap section punya satu hal yang menarik dilihat dan satu hal yang bereaksi saat disentuh.
+- **Tetap informatif.** Jam, tempat, dan tombol yang dicari pengunjung harus terbaca tanpa berpikir.
+- **Tanpa potongan keras.** Warna bagian bawah sebuah section bertemu dengan warna bagian atas section berikutnya.
 
 ## Warna
 
@@ -18,6 +22,9 @@ Referensi gaya: landing page islamic center dengan latar pola geometris, bingkai
 | `brand-100` #E4F1E8 | Latar lembut |
 | `gold-400` #F2B441 | Sorotan: tombol di latar gelap, badge, aksen ikon |
 | `cream` #F8F4EC | Latar halaman |
+| `night` #04120B | Latar malam: foto hero, beranda bagian gelap, footer, menu HP |
+| `dusk` #150B05 | Bayangan di atas foto siang dan sore supaya teks terbaca |
+| `sunlight` #FFF3D6 | Titik cahaya, misalnya matahari di jadwal sholat |
 | `surface` #F4F4F4, `ink` #202020 | Netral dan teks isi |
 
 - Hijau adalah warna utama. Emas dipakai seperlunya untuk hal yang ingin ditonjolkan.
@@ -26,7 +33,14 @@ Referensi gaya: landing page islamic center dengan latar pola geometris, bingkai
 
 ## Tipografi
 
-Plus Jakarta Sans (`next/font`). Judul memakai pasangan tebal 800 dan tipis 300 (komponen `SectionHeading`, props `title` + `titleLight`). Teks isi 18 px dengan jarak baris lega. Hindari judul yang diakhiri koma, karena koma Jakarta Sans tebal terlihat renggang.
+Plus Jakarta Sans (`next/font`). Judul memakai pasangan tebal dan tipis: 800 dan 300 di halaman dalam (komponen `SectionHeading`, props `title` + `titleLight`), 800 dan 200 di beranda (kelas `display`). Pasangan bobot ini juga dipakai untuk interaksi, misalnya nama ruang yang menebal saat disentuh. Teks isi 18 px dengan jarak baris lega.
+
+## Foto
+
+- Pakai foto asli MSU dan biarkan memenuhi layar. Jangan menaruh badge, label, atau bingkai di atasnya.
+- Warnanya disamakan: cahaya hangat, bayangan hijau tua untuk malam atau cokelat tua untuk siang dan sore.
+- Supaya teks terbaca, beri bayangan `night` atau `dusk` hanya di sisi yang ada teksnya.
+- Foto beranda ada di `public/images/home/`. Foto asalnya dari galeri situs WordPress MSU.
 
 ## Bentuk khas
 
@@ -38,9 +52,19 @@ Semua diturunkan dari gedung MSU:
 - **Pola** (`Pattern`, prop `pattern` di `Section`/`Card`): `star` (bintang delapan), `roster` (dinding berlubang gedung MSU), `arches` (deret jendela kecil).
 - **Garis jendela bertingkat** (`ArchRings`): dekorasi di belakang foto atau kutipan.
 - **Deret jendela** (`WindowRow`): tepi atas section, dipakai di footer.
-- **Garis gedung** (`BuildingLine`): ilustrasi fasad dari Figma, untuk footer atau hero.
+- **Garis gedung** (`BuildingLine`): ilustrasi fasad dari Figma, untuk footer, menu HP, dan adegan sejarah.
+- **Kanopi plaza** (`shapes/canopy.svg`): rangka baja melengkung di depan masjid, dipakai sebagai atap di section lembaga.
+- **Logo** (`Logo`): logo resmi versi SVG. Warnanya mengikuti `text-*`.
 
-Aset ada di `public/shapes/` dan `public/images/`. Foto diambil dari Figma Media-DKMSU. Foto malam masjid (`msu-night.jpg`) masih berupa render 560 px, jadi perlu diganti dengan ekspor resolusi penuh.
+Aset ada di `public/shapes/` dan `public/images/`.
+
+## Beranda
+
+Beranda bercerita tentang satu hari di MSU, dari Maghrib ke Maghrib: hero (Maghrib), lembaga (malam), sejarah (fajar), ruang (siang), kajian (sore), penutup (Maghrib lagi). Section baru di beranda perlu punya tempat di alur ini.
+
+- Teksnya di `content/home.ts`, geraknya di `app/home.css`, komponennya di `app/_components/`.
+- Adegan yang menempel di layar memakai kelas `scene`. Lamanya diatur `--enter`, `--hold`, dan `--leave`.
+- Setiap adegan harus tetap terbaca tanpa animasi. Coba dengan pengaturan reduced motion.
 
 ## Latar
 
@@ -62,8 +86,9 @@ Pakai ikon dari `components/icons`. Jangan memasang library ikon. Ikon digambar 
 |---|---|
 | `Section` | Pembungkus section: `tone` white/cream/green, `pattern` |
 | `SectionHeading` | Judul tebal + tipis, otomatis menyesuaikan latar gelap |
-| `Button` | Varian primary, gold, outline, light; panah di lingkaran |
-| `TextLink` | Link teks dengan garis bawah yang tumbuh |
+| `Button` | Varian primary, gold, outline, light, dan ghost untuk di atas foto |
+| `TextLink` | Link teks dengan garis bawah yang tumbuh, `arrow` untuk menambah panah |
+| `Logo` | Logo resmi, warnanya mengikuti `text-*` |
 | `Card` | Card dasar: `tone` white/cream/green/gold, `pattern` |
 | `ArchCard` | Card berbingkai jendela atau kubah, dengan badge |
 | `Pill` | Badge berikon untuk label pendek atau label melayang |
@@ -86,24 +111,28 @@ Card konten ada di `components/cards/`:
 ## Layout
 
 - Hindari deretan card yang semuanya berukuran sama. Pakai `StaggerGrid`, campur card bergambar dengan card warna, atau susun bento (satu foto besar, satu angka, satu card warna).
-- Gambar boleh keluar dari grid. Badge atau label boleh melayang di atas gambar.
+- Gambar boleh keluar dari grid.
 - Di HP semua kembali satu kolom. Cek di 375 px.
 
 ## Interaksi
 
 | Elemen | Hover | Tekan | Fokus keyboard |
 |---|---|---|---|
-| `Button` | Warna menggelap, lingkaran membesar, panah berganti | Mengecil 3% | Cincin emas |
-| `TextLink` | Garis bawah tumbuh dari kiri | | Garis bawah penuh |
+| `Button` | Cahaya menyapu dari kiri ke kanan, panah berganti | Mengecil 3% | Cincin emas |
+| `TextLink` | Garis bawah tumbuh dari kiri, panah bergeser | | Cincin emas |
+| Menu header | Garis emas meluncur ke menu yang disentuh | | Garis emas dan cincin emas |
+| Jendela lembaga | Lampu berjalan ke jendela itu, rangka atap ikut terang | Sama dengan hover | Bingkai emas |
+| Nama ruang | Huruf menebal, yang lain meredup | | Sama dengan hover |
 | `ArchCard`, `NewsCard` | Gambar zoom 5%, judul berganti warna | | Cincin emas |
 | `EventCard` | Card terangkat, jendela tanggal menjadi emas, panah berputar | | Cincin emas |
 | `ServiceCard` | Latar hijau naik dari bawah, ikon menjadi emas | | Cincin emas |
 
-Gerak memakai `transform` 200–500 ms dan dimatikan lewat `motion-safe:` untuk pengguna yang memilih reduced motion. Jangan menambah animasi fade-up di setiap section.
+Gerak harus punya arti: lampu menandai pilihan, matahari menandai waktu, huruf yang merapat mengikuti kata "rapatkan". Interaksi kecil 200 sampai 700 ms, adegan mengikuti guliran. Semuanya dimatikan untuk pengguna yang memilih reduced motion. Jangan menambah animasi fade-up di setiap section.
 
 ## Jangan
 
-- Gradient ungu/biru, kartu kaca, blob, atau glow dekoratif.
+- Gradient ungu/biru, kartu kaca, blob, partikel, atau glow tanpa sumber cahaya.
+- Deretan angka statistik, badge di atas judul, dan card di dalam card.
 - Teks panjang di landing page.
 - Library ikon atau library UI baru tanpa change OpenSpec.
 - Nilai hex di komponen. Tambah token di `app/globals.css` kalau benar-benar butuh warna baru.

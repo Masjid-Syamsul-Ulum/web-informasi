@@ -13,7 +13,6 @@ export type ContactLink = {
 export type SiteInfo = {
   name: string;
   description: string;
-  tagline: { title: string; titleLight: string };
   address: string;
   contacts: ContactLink[];
 };
@@ -68,9 +67,10 @@ export type Division = {
 
 export type AutonomousBody = {
   name: string;
-  shortName?: string;
+  shortName: string;
+  summary: string;
   description?: string;
-  logo?: {
+  logo: {
     src: string;
     alt: string;
     width: number;

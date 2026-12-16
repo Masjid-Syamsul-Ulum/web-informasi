@@ -1,11 +1,7 @@
-import Image from "next/image";
-import { IconInstagram, IconLocation, IconWhatsapp } from "@/components/icons";
+import { IconInstagram, IconWhatsapp } from "@/components/icons";
 import type { AppLink, NavItem, SiteInfo } from "@/content/types";
 import { BuildingLine } from "@/components/ui/BuildingLine";
-import { Button } from "@/components/ui/Button";
-import { Container } from "@/components/ui/Container";
-import { InfoRow } from "@/components/ui/InfoRow";
-import { Pattern } from "@/components/ui/Pattern";
+import { Logo } from "@/components/ui/Logo";
 import { TextLink } from "@/components/ui/TextLink";
 import { WindowRow } from "@/components/ui/WindowRow";
 
@@ -20,85 +16,53 @@ const contactIcons = {
   whatsapp: IconWhatsapp,
 };
 
-function Column({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <div>
-      <p className="text-sm font-semibold text-gold-400">{title}</p>
-      <ul className="mt-5 flex flex-col gap-3 text-white/85">{children}</ul>
-    </div>
-  );
-}
-
+// Malam di MSU: garis gedung diterangi cahaya dari belakang. Di beranda menyambung dengan foto penutup.
 export function SiteFooter({ site, navigation, apps }: SiteFooterProps) {
-  const whatsapp = site.contacts.find((contact) => contact.type === "whatsapp");
-
   return (
-    <footer data-tone="green" className="text-white">
-      <WindowRow className="text-brand-900" />
-      <div className="relative overflow-hidden bg-brand-900">
-        <Pattern variant="roster" fade="right" className="text-white/[0.06]" />
-        <div className="relative">
-          <Container>
-            <div className="flex flex-col gap-10 border-b border-white/10 py-16 lg:flex-row lg:items-end lg:justify-between">
-              <p className="max-w-2xl text-4xl leading-[1.05] font-extrabold tracking-[-0.03em] text-balance sm:text-5xl">
-                {site.tagline.title}
-                <span className="block font-light text-gold-400">{site.tagline.titleLight}</span>
-              </p>
-              <div className="flex flex-wrap gap-3">
-                <Button href="/infak" variant="gold">
-                  Infak sekarang
-                </Button>
-                {whatsapp && (
-                  <Button href={whatsapp.href} variant="light">
-                    Hubungi admin
-                  </Button>
-                )}
-              </div>
-            </div>
-
-            <div className="grid gap-12 py-14 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.3fr]">
-              <div className="max-w-xs">
-                <Image src="/images/logo-syamsul-ulum.png" alt={site.name} width={445} height={272} className="h-14 w-auto brightness-0 invert" />
-                <div className="mt-6 text-sm text-white/75">
-                  <InfoRow icon={IconLocation}>{site.address}</InfoRow>
-                </div>
-              </div>
-              <Column title="Jelajahi">
-                {navigation.map((item) => (
-                  <li key={item.href}>
-                    <TextLink href={item.href}>{item.label}</TextLink>
-                  </li>
-                ))}
-              </Column>
-              <Column title="Layanan">
-                {apps.map((app) => (
-                  <li key={app.url}>
-                    <TextLink href={app.url}>{app.name}</TextLink>
-                  </li>
-                ))}
-              </Column>
-              <Column title="Kontak">
-                {site.contacts.map((contact) => {
-                  const Icon = contactIcons[contact.type];
-                  return (
-                    <li key={contact.href}>
-                      <a href={contact.href} className="group/contact flex items-center gap-3">
-                        <span className="grid size-9 shrink-0 place-items-center rounded-full bg-white/10 transition-colors group-hover/contact:bg-gold-400 group-hover/contact:text-brand-950">
-                          <Icon className="size-[18px]" />
-                        </span>
-                        <span className="text-sm">{contact.label}</span>
-                      </a>
-                    </li>
-                  );
-                })}
-              </Column>
-            </div>
-          </Container>
-          <div className="mx-auto max-w-4xl px-5">
-            <BuildingLine className="text-gold-400/20" />
+    <footer data-tone="green" className="relative text-white">
+      <WindowRow className="absolute -top-6 text-night" />
+      <div className="relative isolate overflow-hidden bg-night">
+        <div aria-hidden className="absolute bottom-0 left-1/2 -z-10 h-[34rem] w-[min(100%,80rem)] -translate-x-1/2 bg-[radial-gradient(50%_100%_at_50%_100%,var(--color-gold-400),transparent)] opacity-25" />
+        <div className="mx-auto grid max-w-[108rem] gap-x-10 gap-y-12 px-5 pt-20 sm:grid-cols-2 sm:px-12 lg:grid-cols-[1fr_minmax(0,40rem)_1fr] lg:pt-28">
+          <div className="lg:pb-16">
+            <Logo className="h-20" />
+            <address className="mt-7 max-w-xs text-sm leading-relaxed text-white/65 not-italic">{site.address}</address>
           </div>
-          <div className="border-t border-white/10 py-6 text-sm text-white/55">
-            <Container>DKM Syamsul Ulum Telkom University</Container>
+
+          <div className="flex flex-col gap-8 sm:items-end lg:order-last lg:pb-16">
+            <ul className="flex flex-col gap-2.5 sm:items-end">
+              {navigation.map((item) => (
+                <li key={item.href}>
+                  <TextLink href={item.href}>{item.label}</TextLink>
+                </li>
+              ))}
+              {apps.map((app) => (
+                <li key={app.url}>
+                  <TextLink href={app.url}>{app.name}</TextLink>
+                </li>
+              ))}
+            </ul>
+            <ul className="flex gap-3">
+              {site.contacts.map((contact) => {
+                const Icon = contactIcons[contact.type];
+                return (
+                  <li key={contact.href}>
+                    <a
+                      href={contact.href}
+                      aria-label={contact.label}
+                      title={contact.label}
+                      className="grid size-12 place-items-center rounded-full bg-white/10 transition-[background-color,color,translate] duration-300 ease-out hover:-translate-y-1 hover:bg-gold-400 hover:text-brand-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400"
+                    >
+                      <Icon className="size-5" />
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+
+          <div className="self-end sm:col-span-2 lg:col-span-1">
+            <BuildingLine className="text-gold-400/55" />
           </div>
         </div>
       </div>

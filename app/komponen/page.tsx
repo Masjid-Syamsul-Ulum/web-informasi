@@ -43,6 +43,9 @@ const colors = [
   { name: "brand-100", hex: "#E4F1E8", use: "Latar lembut", className: "bg-brand-100 text-brand-900" },
   { name: "surface", hex: "#F4F4F4", use: "Latar netral", className: "bg-surface text-ink" },
   { name: "ink", hex: "#202020", use: "Teks isi", className: "bg-ink text-white" },
+  { name: "night", hex: "#04120B", use: "Latar malam: hero, footer, menu HP", className: "bg-night text-white sm:col-span-2" },
+  { name: "dusk", hex: "#150B05", use: "Bayangan di atas foto siang", className: "bg-dusk text-white" },
+  { name: "sunlight", hex: "#FFF3D6", use: "Titik cahaya", className: "bg-sunlight text-ink" },
 ];
 
 export default function ComponentsPage() {
@@ -132,7 +135,7 @@ export default function ComponentsPage() {
 
       <Section tone="cream">
         <Label>Tombol dan link</Label>
-        <SectionHeading title="Arahkan kursor" titleLight="rasakan responnya." description="Panah berganti saat hover, tombol mengecil sedikit saat ditekan, dan cincin emas muncul saat fokus keyboard." />
+        <SectionHeading title="Arahkan kursor" titleLight="rasakan responnya." description="Cahaya menyapu tombol saat hover, tombol mengecil sedikit saat ditekan, dan cincin emas muncul saat fokus keyboard." />
         <div className="mt-12 grid gap-6 lg:grid-cols-2">
           <Card tone="white">
             <div className="flex flex-wrap gap-3">
@@ -148,7 +151,7 @@ export default function ComponentsPage() {
               </Button>
             </div>
             <p className="mt-8 text-ink/70">
-              Link teks: <TextLink href="/tentang">Lihat sejarah masjid</TextLink>
+              Link teks: <TextLink href="/tentang">Profil masjid</TextLink> atau <TextLink href="/tentang/sejarah" arrow>Baca sejarahnya</TextLink>
             </p>
           </Card>
           <Card tone="green" pattern="star">
@@ -158,6 +161,9 @@ export default function ComponentsPage() {
               </Button>
               <Button href="/infak" variant="light">
                 Light
+              </Button>
+              <Button href="/infak" variant="ghost">
+                Ghost di atas foto
               </Button>
             </div>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -184,7 +190,7 @@ export default function ComponentsPage() {
         </div>
         <div className="mt-16">
           <StaggerGrid>
-            <ArchCard href="/program" image={{ src: "/images/msu-windows.jpg", alt: "Jendela gedung MSU" }} title="Kajian rutin" description="Senin dan Kamis ba'da Maghrib." badge={{ icon: IconCalendar, label: "Mingguan" }} />
+            <ArchCard href="/program" image={{ src: "/images/msu-windows.jpg", alt: "Jendela gedung MSU" }} title="Kajian rutin" description="Senin dan Kamis pukul 16.30." badge={{ icon: IconCalendar, label: "Mingguan" }} />
             <ArchCard href="/program" shape="dome" image={{ src: "/images/msu-facade.jpg", alt: "Fasad gedung Syamsul Ulum" }} title="Tahsin Al-Qur'an" description="Perbaiki bacaan bersama pengajar." badge={{ icon: IconQuran, label: "Terbuka" }} />
             <Card tone="green" pattern="star" className="aspect-[3/4]">
               <div className="flex h-full flex-col justify-between">

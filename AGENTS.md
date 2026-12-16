@@ -19,12 +19,14 @@ Konteks proyek dan alasan keputusan ada di `openspec/config.yaml` dan folder `op
 ```
 app/<route>/                satu halaman = satu folder
 app/<route>/_components/    komponen yang hanya dipakai halaman itu
+app/home.css                gerak dan cahaya khusus beranda
 components/ui/              komponen dasar bersama
 components/cards/           card konten bersama (agenda, kabar, infak, layanan, dll.)
 components/icons/           ikon buatan sendiri
 components/layout/          header dan footer
 content/                    teks dan data situs, bertipe
 public/                     logo, foto, dan bentuk (shapes/)
+scripts/                    pembuat data, misalnya jadwal sholat tahunan
 openspec/                   konteks proyek, spec, dan change
 ```
 

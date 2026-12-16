@@ -10,6 +10,11 @@
   /* Aksen emas untuk sorotan, bukan untuk teks di atas putih */
   --color-gold-400: #f2b441;
 
+  /* Malam untuk latar gelap, senja untuk bayangan hangat di atas foto, sunlight untuk cahaya */
+  --color-night: #04120b;
+  --color-dusk: #150b05;
+  --color-sunlight: #fff3d6;
+
   /* Netral */
   --color-ink: #202020;
   --color-surface: #f4f4f4;
@@ -51,4 +56,130 @@ html {
 
 @utility mask-building {
   mask: url("/shapes/msu-building-line.svg") no-repeat center / contain;
+}
+
+/* Tombol: cahaya menyapu dari kiri ke kanan saat hover */
+
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 30%, var(--sheen) 50%, transparent 70%);
+  opacity: 0;
+  translate: -100% 0;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .btn:hover::before {
+    opacity: 0.45;
+    translate: 100% 0;
+    transition: translate 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+}
+
+/* Menu: titik cahaya yang berpindah mengikuti menu aktif atau yang disentuh */
+
+.nav-glow {
+  position: relative;
+}
+
+.nav-glow::after {
+  content: "";
+  position: absolute;
+  position-anchor: --nav;
+  left: calc(anchor(center) - 10px);
+  bottom: 2px;
+  width: 20px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-gold-400);
+  box-shadow: 0 0 12px 1px var(--color-gold-400);
+  transition: left 0.45s cubic-bezier(0.3, 1.2, 0.4, 1);
+}
+
+.nav-glow [aria-current="page"],
+.nav-glow a:is(:hover, :focus-visible) {
+  anchor-name: --nav;
+}
+
+.nav-glow:has(a:is(:hover, :focus-visible)) [aria-current="page"]:not(:hover, :focus-visible) {
+  anchor-name: none;
+}
+
+.nav-glow:not(:has([aria-current="page"], a:is(:hover, :focus-visible)))::after {
+  opacity: 0;
+}
+
+/* Header: lebar dan transparan di atas foto hero, lalu merapat menjadi bidang hijau begitu halaman digulir */
+
+@supports (animation-timeline: scroll()) {
+  .header-bar[data-over-photo],
+  .header-bar[data-over-photo] .header-surface {
+    animation: header-surface linear both;
+    animation-timeline: scroll(root);
+    animation-range: 40px 300px;
+  }
+
+  .header-bar[data-over-photo] {
+    --edge: 0.5rem;
+    animation-name: header-gather;
+  }
+
+  @media (width >= 40rem) {
+    .header-bar[data-over-photo] {
+      --edge: 1.5rem;
+    }
+  }
+}
+
+@keyframes header-surface {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes header-gather {
+  from {
+    max-width: 105rem;
+    padding-inline: var(--edge);
+  }
+}
+
+/* Menu HP: layar penuh, tautan muncul berurutan */
+
+.menu {
+  opacity: 0;
+  transition:
+    opacity 0.35s,
+    display 0.35s allow-discrete,
+    overlay 0.35s allow-discrete;
+
+  &[open] {
+    opacity: 1;
+  }
+
+  @starting-style {
+    &[open] {
+      opacity: 0;
+    }
+  }
+}
+
+html:has(.menu[open]) {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .menu[open] li {
+    animation: settle 0.6s calc(60ms * var(--i) + 80ms) cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+
+/* Gerak masuk bersama */
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
 }
