@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 export default function DonationPage() {
   return (
     <Section tone="cream" pattern="star">
-      <SectionHeading level={1} title="Infak" description="Halaman ini sedang dibuat." />
+      <SectionHeading level={1} title="Infak" description="Halaman ini sedang disiapkan." />
     </Section>
   );
 }

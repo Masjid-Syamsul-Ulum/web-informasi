@@ -473,7 +473,7 @@
       inset: calc(100% - var(--ground) + 1.25rem) 0 auto;
       display: grid;
       justify-items: center;
-      padding: 0;
+      padding-block: 0;
 
       & > li {
         grid-area: 1 / 1;
@@ -481,6 +481,7 @@
         font-weight: 300;
         letter-spacing: -0.02em;
         text-align: center;
+        text-wrap: balance;
 
         & a {
           font-size: 1rem;

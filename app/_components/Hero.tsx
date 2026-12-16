@@ -23,9 +23,7 @@ export function Hero() {
           </h1>
         </div>
         <div className="hero-settle my-8 flex flex-wrap items-center justify-between gap-5">
-          <p className="text-base sm:text-lg">
-            <strong className="font-bold">{hero.meaning}</strong> <span className="text-white/75">{hero.place}</span>
-          </p>
+          <p className="text-base text-white/85 sm:text-lg">{hero.description}</p>
           <Button href={hero.route.href} variant="ghost">
             {hero.route.label}
           </Button>

@@ -35,6 +35,15 @@ Web brand untuk masjid kampus: minimalis, hangat, dan sinematik. Prinsip utamany
 
 Plus Jakarta Sans (`next/font`). Judul memakai pasangan tebal dan tipis: 800 dan 300 di halaman dalam (komponen `SectionHeading`, props `title` + `titleLight`), 800 dan 200 di beranda (kelas `display`). Pasangan bobot ini juga dipakai untuk interaksi, misalnya nama ruang yang menebal saat disentuh. Teks isi 18 px dengan jarak baris lega.
 
+## Nada tulisan
+
+Baku, tenang, dan hangat. Tulis seperti pengurus masjid yang menyambut tamu, bukan seperti iklan.
+
+- Sebut hal yang nyata: nama, tempat, jam, orang. Contoh: "Kajian sore Senin dan Kamis", "Berawal dari Musholla Ashabul Kahfi".
+- Utamakan istilah yang memang hidup di masjid, misalnya "memakmurkan masjid" dan "rapatkan saf".
+- Uji setiap judul: kalau bisa dipasang di web masjid mana pun tanpa diubah, cari yang lebih tepat.
+- Hindari slogan berpasangan ("satu X, banyak Y"), judul tanya jawab, dan bahasa gaul.
+
 ## Foto
 
 - Pakai foto asli MSU dan biarkan memenuhi layar. Jangan menaruh badge, label, atau bingkai di atasnya.
