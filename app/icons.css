@@ -1,0 +1,362 @@
+/* Gerak ikon di components/icons. Setiap ikon bergerak sesuai artinya, sekali, saat pembungkusnya disentuh, ditekan, atau difokus.
+   Pembungkus yang memicu: a, button, summary, atau elemen dengan data-icon-host. */
+
+.icon {
+  --spring: linear(0, 0.035 2%, 0.28 6.7%, 0.72 12.9%, 0.94 16.7%, 1.08 20.5%, 1.15 24.3%, 1.16 27%, 1.13 32.8%, 1.05 39.6%, 0.99 46%, 0.975 54%, 1 70%, 1);
+  overflow: visible;
+
+  & .thin {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.3;
+  }
+
+  & .solid {
+    fill: currentColor;
+  }
+
+  & .light {
+    fill: var(--icon-light, var(--color-gold-400));
+  }
+
+  & .light.wave {
+    fill: none;
+    stroke: var(--icon-light, var(--color-gold-400));
+    stroke-width: 2.4;
+  }
+
+  & .dates {
+    opacity: 0.35;
+  }
+
+  & :is(.side, .inside) {
+    opacity: 0;
+  }
+
+  & :is(path, circle, ellipse, rect, g) {
+    transform-origin: 12px 12px;
+  }
+}
+
+.icon:is(.icon-arrow, .icon-arrow-up, .icon-menu, .icon-close) .thin {
+  stroke-width: 1.6;
+}
+
+.icon-key .turn {
+  transform: rotate(40deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .icon :is(path, circle, ellipse, rect, g) {
+    transition:
+      transform 0.7s var(--spring),
+      opacity 0.4s;
+  }
+
+  :is(a, button, summary, [data-icon-host]):is(:hover, :focus-visible, :active) {
+    /* Panah: ekornya memanjang, kepalanya melesat */
+    & .icon-arrow .head {
+      transform: translateX(4px);
+    }
+
+    & .icon-arrow .shaft {
+      transform-origin: 3px 12px;
+      transform: scaleX(1.26);
+    }
+
+    & .icon-arrow-up :is(.thin, .solid) {
+      transform: translate(1.2px, -1.2px);
+    }
+
+    /* Masjid: jendela samping ikut menyala */
+    & .icon-mosque .side {
+      opacity: 1;
+      transition-delay: 0.1s;
+    }
+
+    /* Kalender: hari berpindah ke tanggal berikutnya */
+    & .icon-calendar .day {
+      transform: translateX(4.5px);
+    }
+
+    /* Jam: matahari mengelilingi muka jam, jarumnya ikut berjalan */
+    & .icon-clock .sun-mark {
+      animation: orbit 1.3s cubic-bezier(0.5, 0, 0.2, 1);
+    }
+
+    & .icon-clock .minute {
+      animation: orbit 1.3s cubic-bezier(0.5, 0, 0.2, 1);
+    }
+
+    & .icon-clock .hour {
+      transform: rotate(30deg);
+      transition-duration: 1.3s;
+    }
+
+    /* Lokasi: pin melompat dan mendarat, airnya beriak */
+    & .icon-location .pin {
+      animation: hop 0.75s;
+    }
+
+    & .icon-location .ripple {
+      animation: ripple 0.9s 0.3s backwards;
+    }
+
+    /* Mushaf: satu halaman dibalik dari kanan ke kiri */
+    & .icon-quran .page {
+      animation: turn-page 0.9s cubic-bezier(0.5, 0, 0.3, 1);
+    }
+
+    /* Kotak infak: koin masuk ke kotak dan jendelanya menyala. Koin keluar lagi saat kursor pergi */
+    & .icon-donation .coin {
+      transform: translateY(10.6px);
+      transition: none;
+      animation: drop-coin 0.55s;
+    }
+
+    & .icon-donation .inside {
+      opacity: 1;
+      transition-delay: 0.4s;
+    }
+
+    /* Saf: yang di samping merapat ke tengah */
+    & .icon-community .left {
+      transform: translateX(1.5px);
+    }
+
+    & .icon-community .right {
+      transform: translateX(-1.5px);
+    }
+
+    /* Kunci: tegak, lalu giginya berputar */
+    & .icon-key .turn {
+      transform: none;
+    }
+
+    & .icon-key .teeth {
+      transform: scaleX(-1);
+      transition-delay: 0.28s;
+    }
+
+    /* Bintang delapan: dua persegi berputar berlawanan */
+    & .icon-star .square {
+      transform: rotate(90deg);
+      transition-duration: 1s;
+    }
+
+    & .icon-star .diamond {
+      transform: rotate(-90deg);
+      transition-duration: 1s;
+    }
+
+    /* Pengeras suara: coraknya menyentak, suaranya menyebar */
+    & .icon-speaker .horn {
+      animation: recoil 0.5s;
+    }
+
+    & .icon-speaker .wave {
+      animation: sound 0.8s backwards;
+    }
+
+    & .icon-speaker .thin.wave {
+      animation-delay: 0.14s;
+    }
+
+    /* Sajadah: digelar dari atas ke bawah */
+    & .icon-mat .sheet {
+      animation: unroll 0.75s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    /* Wudu: setetes air jatuh dan beriak */
+    & .icon-wudu .drop {
+      animation: drip 0.95s;
+    }
+
+    & .icon-wudu .ripple {
+      animation: ripple 0.8s 0.35s backwards;
+    }
+
+    /* Instagram: lensa menutup dan lampu kilat menyala */
+    & .icon-instagram .lens {
+      animation: shutter 0.55s;
+    }
+
+    & .icon-instagram .light {
+      transform-origin: 17.4px 6.6px;
+      animation: flash 0.55s 0.12s;
+    }
+
+    /* WhatsApp: gagang telepon berdering */
+    & .icon-whatsapp .handset {
+      animation: ring 0.7s;
+    }
+
+    /* Menu: garis terakhir memanjang */
+    & .icon-menu .last {
+      transform-origin: 3.5px 17.4px;
+      transform: scaleX(1.79);
+    }
+
+    & .icon-close {
+      rotate: 90deg;
+    }
+  }
+
+  .icon-close {
+    transition: rotate 0.6s var(--spring);
+  }
+
+  .icon-mosque .side,
+  .icon-donation .inside {
+    transition-property: opacity;
+  }
+}
+
+.icon .ripple {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.icon-speaker .wave {
+  transform-box: fill-box;
+  transform-origin: left;
+}
+
+@keyframes orbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes hop {
+  30% {
+    transform: translateY(-4.5px);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5);
+  }
+
+  58% {
+    transform: translateY(0) scale(1.08, 0.92);
+  }
+
+  78% {
+    transform: translateY(-1.1px);
+  }
+}
+
+@keyframes ripple {
+  from {
+    transform: scale(0.15);
+    opacity: 0;
+  }
+
+  60% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+}
+
+@keyframes turn-page {
+  from {
+    transform: scaleX(1);
+  }
+
+  50% {
+    transform: scaleX(0) skewY(-7deg);
+  }
+
+  to {
+    transform: scaleX(-1);
+  }
+}
+
+@keyframes drop-coin {
+  from {
+    transform: none;
+  }
+
+  38% {
+    transform: translateY(-2.5px);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5);
+  }
+}
+
+@keyframes recoil {
+  30% {
+    transform: translateX(-1.6px) scale(1.05);
+  }
+}
+
+@keyframes sound {
+  from {
+    transform: translateX(-3px) scale(0.5);
+    opacity: 0;
+  }
+
+  60% {
+    transform: translateX(1px) scale(1.1);
+    opacity: 1;
+  }
+}
+
+@keyframes unroll {
+  from {
+    clip-path: inset(-5% -5% 82%);
+  }
+
+  to {
+    clip-path: inset(-5% -5% -5%);
+  }
+}
+
+@keyframes drip {
+  from {
+    transform: translateY(-2px) scale(0.3);
+    transform-origin: 15.9px 12px;
+  }
+
+  35% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5);
+  }
+
+  55% {
+    transform: translateY(5px);
+    opacity: 1;
+  }
+
+  56% {
+    transform: translateY(-2px);
+    opacity: 0;
+  }
+
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@keyframes shutter {
+  40% {
+    transform: scale(0.72);
+  }
+}
+
+@keyframes flash {
+  45% {
+    transform: scale(2);
+  }
+}
+
+@keyframes ring {
+  15%,
+  45%,
+  75% {
+    transform: rotate(-13deg);
+  }
+
+  30%,
+  60%,
+  90% {
+    transform: rotate(13deg);
+  }
+}

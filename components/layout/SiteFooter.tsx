@@ -1,6 +1,7 @@
 import { IconInstagram, IconWhatsapp } from "@/components/icons";
 import type { AppLink, NavItem, SiteInfo } from "@/content/types";
 import { BuildingLine } from "@/components/ui/BuildingLine";
+import { IconButton } from "@/components/ui/IconButton";
 import { Logo } from "@/components/ui/Logo";
 import { TextLink } from "@/components/ui/TextLink";
 import { WindowRow } from "@/components/ui/WindowRow";
@@ -19,7 +20,7 @@ const contactIcons = {
 // Malam di MSU: garis gedung diterangi cahaya dari belakang. Di beranda menyambung dengan foto penutup.
 export function SiteFooter({ site, navigation, apps }: SiteFooterProps) {
   return (
-    <footer data-tone="green" className="relative text-white">
+    <footer data-dark className="relative text-white">
       <WindowRow className="absolute -top-6 text-night" />
       <div className="relative isolate overflow-hidden bg-night">
         <div aria-hidden className="absolute bottom-0 left-1/2 -z-10 h-[34rem] w-[min(100%,80rem)] -translate-x-1/2 bg-[radial-gradient(50%_100%_at_50%_100%,var(--color-gold-400),transparent)] opacity-25" />
@@ -43,21 +44,11 @@ export function SiteFooter({ site, navigation, apps }: SiteFooterProps) {
               ))}
             </ul>
             <ul className="flex gap-3">
-              {site.contacts.map((contact) => {
-                const Icon = contactIcons[contact.type];
-                return (
-                  <li key={contact.href}>
-                    <a
-                      href={contact.href}
-                      aria-label={contact.label}
-                      title={contact.label}
-                      className="grid size-12 place-items-center rounded-full bg-white/10 transition-[background-color,color,translate] duration-300 ease-out hover:-translate-y-1 hover:bg-gold-400 hover:text-brand-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400"
-                    >
-                      <Icon className="size-5" />
-                    </a>
-                  </li>
-                );
-              })}
+              {site.contacts.map((contact) => (
+                <li key={contact.href}>
+                  <IconButton label={contact.label} icon={contactIcons[contact.type]} href={contact.href} />
+                </li>
+              ))}
             </ul>
           </div>
 

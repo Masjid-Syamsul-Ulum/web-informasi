@@ -1,0 +1,639 @@
+/* Gaya komponen bersama di components/. Halaman tidak menulis kelas ini langsung, cukup pakai komponennya. */
+
+/* Judul besar: pasangan tebal dan tipis. Dipakai SectionHeading size="lg" dan beranda */
+
+.display {
+  font-size: clamp(2.6rem, 6.4vw, 6.75rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+
+  & > span {
+    font-weight: 200;
+    letter-spacing: -0.04em;
+  }
+}
+
+/* Jendela gedung MSU (MsuWindow). --level 0 sampai 1 mengatur terang lampunya */
+
+.window {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 100 / 226;
+  cursor: pointer;
+  outline: none;
+
+  &[data-size="large"] {
+    aspect-ratio: 200 / 340;
+  }
+}
+
+.window-glass {
+  position: absolute;
+  inset: 11% 17% 13%;
+  display: grid;
+  place-items: end center;
+  padding-bottom: 22%;
+  clip-path: polygon(0 100%, 0 18%, 50% 0, 100% 18%, 100% 100%);
+  background: radial-gradient(95% 62% at 50% 72%, #fff9ea 0, #ffe4ab 40%, #f2ac4c 76%, #b86d22 100%);
+  filter: brightness(calc(0.14 + 0.92 * var(--level, 1))) saturate(calc(0.7 + 0.4 * var(--level, 1)));
+
+  [data-size="large"] > & {
+    inset: 9% 13.5% 23.5%;
+    padding-bottom: 13%;
+    clip-path: polygon(0 100%, 0 29%, 50% 0, 100% 29%, 100% 100%);
+  }
+}
+
+.window-logo {
+  width: 78%;
+  height: auto;
+  max-height: 44%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+
+  [data-size="large"] & {
+    width: 66%;
+  }
+}
+
+.window-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  /* Kaki bingkai memudar ke dinding, seperti lis yang turun ke bagian gedung yang gelap */
+  mask: linear-gradient(#000 88%, transparent) 50% 100% / 120% 104% no-repeat;
+
+  [data-size="large"] & {
+    mask-image: linear-gradient(#000 78%, transparent 99%);
+  }
+
+  & .lattice {
+    stroke: #1d0e06;
+    stroke-opacity: 0.8;
+  }
+
+  & .moulding {
+    stroke: color-mix(in oklab, #123223, #ffe6b8 calc(14% + 70% * var(--level, 1)));
+  }
+
+  .window:focus-visible & .moulding {
+    stroke: var(--color-gold-400);
+  }
+}
+
+/* Daftar nama besar (HoverList): yang disentuh menebal, yang lain meredup */
+
+.hover-list {
+  min-width: min(100%, 22rem);
+  font-size: clamp(1.6rem, 3vw, 3rem);
+  line-height: 1.28;
+  letter-spacing: -0.03em;
+
+  & :is(a, li > span) {
+    display: flex;
+    justify-content: space-between;
+    gap: 1.5rem;
+    align-items: baseline;
+    font-weight: 200;
+    outline: none;
+    transition:
+      font-weight 0.45s cubic-bezier(0.2, 0.7, 0.2, 1),
+      opacity 0.3s;
+  }
+
+  & small {
+    font-size: 1rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    opacity: 0.85;
+    transition: color 0.3s;
+  }
+
+  & a:is(:hover, :focus-visible) {
+    font-weight: 800;
+
+    & small {
+      color: var(--color-brand-700);
+      opacity: 1;
+
+      @variant on-dark {
+        color: var(--color-gold-400);
+      }
+    }
+  }
+
+  & li > span {
+    opacity: 0.55;
+  }
+
+  &:has(a:is(:hover, :focus-visible)) a:not(:hover, :focus-visible) {
+    opacity: 0.5;
+  }
+}
+
+/* Foto penuh (PhotoSection): foto bergeser pelan saat digulir */
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .photo-drift {
+      animation: photo-drift linear both;
+      animation-timeline: view();
+    }
+  }
+}
+
+@keyframes photo-drift {
+  from {
+    translate: 0 -5%;
+    scale: 1.12;
+  }
+
+  to {
+    translate: 0 5%;
+    scale: 1.12;
+  }
+}
+
+/* Langit (Sky): pagi dari malam ke krem, senja dari krem ke malam */
+
+.sky-dawn {
+  background: linear-gradient(
+    in oklab,
+    var(--color-night),
+    #07261e 14%,
+    #14463f 30%,
+    #4f6f72 44%,
+    #b98a80 56%,
+    #eca45f 68%,
+    #f8cb85 79%,
+    #fbe8c4 90%,
+    var(--color-cream)
+  );
+}
+
+.sky-dusk {
+  background: linear-gradient(
+    in oklab,
+    var(--color-cream),
+    #fbe8c4 10%,
+    #f8cb85 21%,
+    #eca45f 32%,
+    #b98a80 44%,
+    #4f6f72 56%,
+    #14463f 70%,
+    #07261e 86%,
+    var(--color-night)
+  );
+}
+
+/* Linimasa (Timeline): matahari turun di garis mengikuti guliran, tahun menyala saat lewat di tengah layar */
+
+.timeline {
+  position: relative;
+  padding-left: clamp(2rem, 5vw, 5rem);
+}
+
+.timeline-line {
+  position: absolute;
+  inset: 0 auto 0 4px;
+  width: 1px;
+  background: color-mix(in oklab, currentColor 20%, transparent);
+}
+
+.timeline-sun {
+  position: sticky;
+  top: 50svh;
+  width: 13px;
+  height: 13px;
+  margin-left: -6px;
+  border-radius: 50%;
+  background: var(--color-gold-400);
+  box-shadow: 0 0 0 7px rgb(242 180 65 / 0.22), 0 0 44px 14px rgb(242 180 65 / 0.4);
+}
+
+.timeline-year {
+  font-size: clamp(5rem, 17vw, 15rem);
+  font-weight: 800;
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+  font-variant-numeric: lining-nums;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .timeline-item {
+      view-timeline: --item block;
+    }
+
+    .timeline-year {
+      animation: year-lit linear both;
+      animation-timeline: --item;
+    }
+  }
+}
+
+@keyframes year-lit {
+  0%,
+  18% {
+    opacity: 0.12;
+  }
+
+  42%,
+  62% {
+    opacity: 1;
+  }
+
+  88%,
+  100% {
+    opacity: 0.12;
+  }
+}
+
+/* Galeri jendela (WindowGallery): jendela yang dipilih melebar, tanpa JavaScript */
+
+.window-gallery {
+  --open: 4.2;
+  display: flex;
+  gap: clamp(0.5rem, 1.2vw, 1.25rem);
+
+  & label {
+    position: relative;
+    display: block;
+    flex: 1;
+    min-width: 0;
+    cursor: pointer;
+    transition: flex-grow 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  & input {
+    position: absolute;
+    opacity: 0;
+  }
+
+  & .pane {
+    position: relative;
+    height: clamp(19rem, 62svh, 36rem);
+    overflow: hidden;
+    clip-path: polygon(0 100%, 0 5.5rem, 50% 0, 100% 5.5rem, 100% 100%);
+  }
+
+  & img {
+    filter: brightness(0.5) saturate(0.7);
+    transition: filter 0.6s;
+  }
+
+  & .caption {
+    margin-top: 1rem;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  /* Terbuka: yang disentuh kursor, atau yang terakhir dipilih kalau tidak ada yang disentuh */
+  & label:hover,
+  &:not(:has(label:hover)) label:has(:checked) {
+    flex-grow: var(--open);
+
+    & img {
+      filter: none;
+    }
+
+    & .caption {
+      opacity: 1;
+      transition-delay: 0.35s;
+    }
+  }
+
+  & label:has(:focus-visible) .pane {
+    box-shadow: inset 0 -5px var(--color-gold-400);
+  }
+}
+
+@media (width < 48rem) {
+  .window-gallery .pane {
+    clip-path: polygon(0 100%, 0 2.5rem, 50% 0, 100% 2.5rem, 100% 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .window-gallery label {
+    transition: none;
+  }
+}
+
+/* Deret geser (Rail) */
+
+.rail {
+  display: flex;
+  gap: clamp(1rem, 2vw, 2rem);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  /* Sampai ke tepi layar, tapi item pertama tetap sejajar dengan judul (sama dengan Container) */
+  --edge: calc(max(0px, 50vw - 54rem) + 1.25rem);
+  margin-inline: calc(-1 * var(--edge));
+  padding-inline: var(--edge);
+  scroll-padding-inline: var(--edge);
+
+  @media (width >= 40rem) {
+    --edge: calc(max(0px, 50vw - 54rem) + 3rem);
+  }
+
+  & > * {
+    flex: none;
+    scroll-snap-align: start;
+  }
+}
+
+/* Agenda (EventRow): cahaya hangat menyala dari kiri, tanggalnya menebal */
+
+.event-row {
+  position: relative;
+  isolation: isolate;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -2rem -3rem;
+    z-index: -1;
+    background: radial-gradient(38% 50% at 12% 50%, rgb(242 180 65 / 0.38), transparent);
+    opacity: 0;
+    transition: opacity 0.5s;
+  }
+
+  & .day {
+    font-weight: 200;
+    transition: font-weight 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  &:is(:hover, :focus-visible) {
+    &::before {
+      opacity: 1;
+    }
+
+    & .day {
+      font-weight: 800;
+    }
+  }
+}
+
+/* Infak (DonationCard): cahaya mengisi jendela setinggi dana yang terkumpul */
+
+.window[data-fill] .window-glass {
+  padding: 0;
+  background: linear-gradient(#2a1a0c, #3a240f);
+  filter: none;
+}
+
+.window-fill {
+  position: absolute;
+  inset: auto 0 0;
+  height: calc(var(--fill) * 100%);
+  transform-origin: bottom;
+  background: linear-gradient(#fff3d6, #ffd98f 18%, #f2ac4c 70%, #d98a33);
+  box-shadow: 0 0 2.5rem 0.5rem rgb(255 205 120 / 0.7);
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .window-fill {
+      animation: window-fill linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 45%;
+    }
+  }
+}
+
+@keyframes window-fill {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+/* Tombol (Button, IconButton): jendela MSU di malam hari. Disentuh, cahaya mengembang sekali dari dalam jendela
+   sampai ke badan tombol, dan hurufnya menebal. Jangan diberi kedip. --spill: warna cahaya di badan tombol */
+
+.btn,
+.icon-btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  flex-shrink: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  &:focus-visible {
+    outline: 2px solid var(--color-gold-400);
+    outline-offset: 4px;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+}
+
+.btn {
+  --height: 3.375rem;
+  --reach: 9rem;
+  align-items: center;
+  gap: 1.1rem;
+  height: var(--height);
+  padding: 0 0.5rem 0 1.5rem;
+  overflow: hidden;
+  border-radius: var(--radius-control);
+  background: var(--face);
+  color: var(--ink);
+  font-weight: 600;
+  white-space: nowrap;
+
+  &::before {
+    content: "";
+    position: absolute;
+    right: calc(1.75rem - var(--reach));
+    bottom: calc(0.6rem - 0.7 * var(--reach));
+    z-index: -1;
+    width: calc(2 * var(--reach));
+    height: calc(1.4 * var(--reach));
+    background: radial-gradient(closest-side, var(--spill), transparent);
+    opacity: 0;
+  }
+}
+
+.btn-sm {
+  --height: 3rem;
+}
+
+.btn-gold {
+  --face: var(--color-gold-400);
+  --ink: var(--color-brand-950);
+  --spill: rgb(255 246 222 / 0.85);
+  --reach: 6.5rem;
+  --lit: radial-gradient(closest-side, #fff, #fffaf0 40%, #fff1d2 67% 80%, transparent);
+  --pane: var(--color-brand-950);
+}
+
+.btn-primary {
+  --face: var(--color-brand-900);
+  --ink: #fff;
+  --spill: rgb(255 176 70 / 0.5);
+  --reach: 7.5rem;
+  --pane: var(--color-night);
+}
+
+.btn-light {
+  --face: #fff;
+  --ink: var(--color-brand-900);
+  --spill: rgb(250 205 120 / 0.75);
+  --pane: var(--color-brand-900);
+}
+
+.btn-outline,
+.btn-ghost {
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.btn-outline {
+  --face: transparent;
+  --line: color-mix(in oklab, var(--color-brand-900) 28%, transparent);
+  --ink: var(--color-brand-900);
+  --spill: rgb(250 200 110 / 0.7);
+  --pane: var(--color-brand-900);
+}
+
+.btn-ghost {
+  --face: rgb(255 255 255 / 0.1);
+  --line: rgb(255 255 255 / 0.34);
+  --ink: #fff;
+  --spill: rgb(242 180 65 / 0.55);
+  --pane: rgb(4 18 11 / 0.72);
+  backdrop-filter: blur(12px);
+}
+
+/* Lebar huruf tebal sudah dipesan dari awal, jadi tombol tidak melebar saat disentuh */
+.btn-label {
+  display: grid;
+
+  &::after {
+    content: attr(data-label) / "";
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    font-weight: 800;
+  }
+}
+
+.lamp-window {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding-top: 0.6rem;
+  clip-path: polygon(0 100%, 0 30%, 50% 0, 100% 30%, 100% 100%);
+  background: var(--pane);
+  color: #fff;
+
+  /* Cahaya di balik ikon. Lebih besar dari jendelanya, supaya tepinya tetap lembut saat mengembang */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: -23% -77.5% -87%;
+    background: var(--lit, radial-gradient(closest-side, #fffdf6, #ffeec8 32%, #f7c466 67% 80%, transparent));
+    opacity: 0;
+  }
+
+  & .icon {
+    position: relative;
+    width: 1.4rem;
+    height: 1.4rem;
+  }
+
+  & .icon-arrow {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+}
+
+.btn .lamp-window {
+  align-self: end;
+  width: 2.5rem;
+  height: calc(var(--height) - 0.5rem);
+}
+
+.btn-sm .lamp-window {
+  width: 2.25rem;
+}
+
+.icon-btn .lamp-window {
+  --pane: var(--color-brand-900);
+  width: 3rem;
+  height: 3.375rem;
+
+  @variant on-dark {
+    --pane: rgb(255 255 255 / 0.2);
+  }
+}
+
+/* Menyala */
+:is(.btn, .icon-btn):is(:hover, :focus-visible, :active):not(:disabled) {
+  &::before {
+    opacity: 1;
+  }
+
+  & .btn-label {
+    font-weight: 800;
+  }
+
+  & .lamp-window {
+    --icon-light: #e8971f;
+    color: var(--color-brand-950);
+
+    &::before {
+      opacity: 1;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn,
+  .icon-btn {
+    transition: transform 0.5s cubic-bezier(0.2, 1.6, 0.4, 1);
+
+    &:active:not(:disabled) {
+      transform: translateY(2px) scale(0.975);
+      transition-duration: 0.08s;
+    }
+  }
+
+  .btn::before,
+  .lamp-window::before {
+    transform: scale(0.3);
+    transition:
+      opacity 0.3s ease-out,
+      transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  :is(.btn, .icon-btn):is(:hover, :focus-visible, :active):not(:disabled) {
+    &::before,
+    & .lamp-window::before {
+      transform: none;
+    }
+
+    &::before {
+      transition-delay: 0.07s;
+    }
+  }
+
+  .btn-label {
+    transition: font-weight 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .lamp-window {
+    transition: color 0.25s;
+  }
+}

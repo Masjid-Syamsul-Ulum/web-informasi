@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { IconLocation } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { hero } from "@/content/home";
 import { PrayerLine } from "./PrayerLine";
@@ -24,7 +25,7 @@ export function Hero() {
         </div>
         <div className="hero-settle my-8 flex flex-wrap items-center justify-between gap-5">
           <p className="text-base text-white/85 sm:text-lg">{hero.description}</p>
-          <Button href={hero.route.href} variant="ghost">
+          <Button href={hero.route.href} variant="ghost" icon={IconLocation}>
             {hero.route.label}
           </Button>
         </div>

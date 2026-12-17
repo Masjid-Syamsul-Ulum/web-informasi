@@ -1,248 +1,307 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import * as icons from "@/components/icons";
-import {
-  IconCalendar,
-  IconClock,
-  IconCommunity,
-  IconKey,
-  IconLocation,
-  IconMosque,
-  IconQuran,
-} from "@/components/icons";
-import { ArchCard } from "@/components/ui/ArchCard";
-import { ArchFrame } from "@/components/ui/ArchFrame";
+import { DonationCard } from "@/components/cards/DonationCard";
+import { EventRow } from "@/components/cards/EventRow";
+import { NewsCard } from "@/components/cards/NewsCard";
+import { PersonCard } from "@/components/cards/PersonCard";
+import { Quote } from "@/components/cards/Quote";
+import { IconDonation, IconInstagram, IconKey, IconLocation, IconWhatsapp } from "@/components/icons";
 import { BuildingLine } from "@/components/ui/BuildingLine";
 import { Button } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
-import { InfoRow } from "@/components/ui/InfoRow";
-import { Pill } from "@/components/ui/Pill";
+import { HoverList } from "@/components/ui/HoverList";
+import { IconButton } from "@/components/ui/IconButton";
+import { PhotoSection } from "@/components/ui/PhotoSection";
+import { Rail } from "@/components/ui/Rail";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { StaggerGrid } from "@/components/ui/StaggerGrid";
+import { Sky } from "@/components/ui/Sky";
+import { Steps } from "@/components/ui/Steps";
 import { TextLink } from "@/components/ui/TextLink";
-import { WindowRow } from "@/components/ui/WindowRow";
-import { BackgroundsDemo } from "./_components/BackgroundsDemo";
-import { ContentCardsDemo } from "./_components/ContentCardsDemo";
-import { HeroAltDemo } from "./_components/HeroAltDemo";
-import { HeroDemo } from "./_components/HeroDemo";
-import { Label } from "./_components/Label";
+import { Timeline } from "@/components/ui/Timeline";
+import { WindowGallery } from "@/components/ui/WindowGallery";
+import { Demo, Reference } from "./_components/Demo";
+import { iconList, interfaceIcons } from "./_components/icon-list";
+import { chairmen, events, photos, timeline } from "./_components/samples";
 
-// Katalog DNA desain untuk review tampilan. Semua teks dan angka di halaman ini hanya peraga.
+// Katalog komponen. Halaman ini sendiri disusun mengikuti DESIGN.md, jadi boleh ditiru strukturnya.
 export const metadata: Metadata = {
   title: "Komponen",
   robots: { index: false, follow: false },
 };
 
+const index = [
+  { label: "PhotoSection", note: "Membuka halaman", href: "#photosection" },
+  { label: "Timeline", note: "Sejarah, perjalanan", href: "#timeline" },
+  { label: "WindowGallery", note: "Dokumentasi foto", href: "#windowgallery" },
+  { label: "Rail", note: "Orang, deret panjang", href: "#rail" },
+  { label: "EventRow", note: "Agenda dan kajian", href: "#eventrow" },
+  { label: "NewsCard", note: "Kabar", href: "#newscard" },
+  { label: "HoverList", note: "Layanan, ruang, program", href: "#hoverlist" },
+  { label: "DonationCard", note: "Infak", href: "#donationcard" },
+  { label: "Quote", note: "Ayat dan hadis", href: "#quote" },
+];
+
 const colors = [
-  { name: "brand-900", hex: "#005124", use: "Identitas, teks judul, latar section gelap", className: "bg-brand-900 text-white sm:col-span-2 sm:row-span-2" },
-  { name: "gold-400", hex: "#F2B441", use: "Sorotan, tombol utama di latar gelap", className: "bg-gold-400 text-brand-950 sm:col-span-2" },
-  { name: "brand-700", hex: "#0F7C3F", use: "Aksen hijau, bagian judul tipis", className: "bg-brand-700 text-white" },
-  { name: "brand-950", hex: "#00381A", use: "Hover dan kedalaman", className: "bg-brand-950 text-white" },
-  { name: "cream", hex: "#F8F4EC", use: "Latar halaman", className: "bg-cream text-ink ring-1 ring-ink/10" },
-  { name: "brand-100", hex: "#E4F1E8", use: "Latar lembut", className: "bg-brand-100 text-brand-900" },
-  { name: "surface", hex: "#F4F4F4", use: "Latar netral", className: "bg-surface text-ink" },
-  { name: "ink", hex: "#202020", use: "Teks isi", className: "bg-ink text-white" },
-  { name: "night", hex: "#04120B", use: "Latar malam: hero, footer, menu HP", className: "bg-night text-white sm:col-span-2" },
-  { name: "dusk", hex: "#150B05", use: "Bayangan di atas foto siang", className: "bg-dusk text-white" },
-  { name: "sunlight", hex: "#FFF3D6", use: "Titik cahaya", className: "bg-sunlight text-ink" },
+  { name: "night", className: "bg-night", use: "Latar malam" },
+  { name: "cream", className: "bg-cream", use: "Latar siang, untuk membaca" },
+  { name: "brand-900", className: "bg-brand-900", use: "Judul dan tombol di latar krem" },
+  { name: "gold-400", className: "bg-gold-400", use: "Cahaya dan satu aksi utama" },
+  { name: "dusk", className: "bg-dusk", use: "Bayangan di atas foto" },
+  { name: "brand-700", className: "bg-brand-700", use: "Keterangan di latar krem" },
 ];
 
 export default function ComponentsPage() {
   return (
     <>
-      <HeroDemo />
+      <PhotoSection hero id="photosection" focus="50% 60%" image={{ src: "/images/home/plaza.jpg", alt: "Plaza Masjid Syamsul ‘Ulum di bawah kanopi lengkung" }}>
+        <SectionHeading level={1} size="lg" title="Komponen" titleLight="web MSU." description="Contoh hidup setiap komponen dan kapan memakainya. Aturan lengkapnya ada di DESIGN.md." />
+      </PhotoSection>
 
-      <Section id="komponen" tone="white">
-        <Label>Warna</Label>
-        <SectionHeading title="Hijau identitas" titleLight="emas sebagai sorotan." description="Hijau berasal dari poster DKMSU. Emas dipakai seperlunya untuk hal yang ingin ditonjolkan. Jangan memakai emas untuk teks di atas putih." />
-        <div className="mt-12 grid auto-rows-[9rem] gap-4 sm:grid-cols-4">
-          {colors.map((color) => (
-            <div key={color.name} className={`flex flex-col justify-between rounded-3xl p-5 ${color.className}`}>
-              <p className="font-bold">{color.name}</p>
-              <div className="text-sm">
-                <p className="font-mono opacity-80">{color.hex}</p>
-                <p className="opacity-80">{color.use}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </Section>
+      <Sky to="cream">
+        <BuildingLine className="max-w-2xl translate-y-px text-brand-900/70" />
+      </Sky>
 
-      <Section tone="cream">
-        <Label>Tipografi</Label>
-        <div className="grid gap-12 lg:grid-cols-[1fr_1fr]">
-          <SectionHeading title="Plus Jakarta Sans" titleLight="tebal bertemu tipis." />
-          <div className="flex flex-col gap-6 border-l border-ink/10 pl-8">
-            <p className="text-6xl font-extrabold tracking-[-0.03em] text-brand-900">Aa 800</p>
-            <p className="text-3xl font-light text-brand-700">Judul tipis 300 sebagai pasangan</p>
-            <p className="text-xl font-bold text-brand-900">Subjudul 700 untuk judul card</p>
-            <p className="max-w-md text-lg leading-relaxed text-ink/75">
-              Teks isi 400 berukuran 18 px dengan jarak baris lega. Tulis pendek; biarkan gambar dan bentuk yang bercerita.
-            </p>
-          </div>
-        </div>
-      </Section>
-
-      <BackgroundsDemo />
-
-      <Section tone="white">
-        <Label>Bentuk</Label>
-        <SectionHeading title="Diambil dari" titleLight="gedung MSU sendiri." description="Atap runcing jendela gedung, kubah, pola bintang delapan, dan garis fasad menjadi bahasa visual yang tidak dimiliki masjid lain." />
-        <div className="mt-14 grid gap-6 md:grid-cols-6">
-          <div className="md:col-span-2">
-            <ArchFrame className="aspect-[3/4]">
-              <Image src="/images/msu-facade.jpg" alt="Fasad gedung Syamsul Ulum" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover" />
-            </ArchFrame>
-            <p className="mt-4 font-semibold text-brand-900">Jendela <span className="font-normal text-ink/60">shape-window</span></p>
-          </div>
-          <div className="md:col-span-2 md:mt-16">
-            <ArchFrame shape="dome" accent className="aspect-[3/4]">
-              <Image src="/images/msu-building.jpg" alt="Gedung Masjid Syamsul Ulum di antara pepohonan" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover object-[62%_50%]" />
-            </ArchFrame>
-            <p className="mt-4 font-semibold text-brand-900">Kubah + aksen <span className="font-normal text-ink/60">ArchFrame accent</span></p>
-          </div>
-          <div className="flex flex-col gap-6 md:col-span-2">
-            <Card tone="green" pattern="star" className="min-h-56 flex-1">
-              <p className="font-semibold">Pola bintang delapan</p>
-              <p className="mt-1 text-sm text-white/70">Pattern, untuk latar section dan card</p>
-            </Card>
-            <div className="rounded-card bg-cream p-6">
-              <p className="font-semibold text-brand-900">Deret jendela</p>
-              <p className="mt-1 text-sm text-ink/60">WindowRow, tepi atas section</p>
-              <WindowRow className="mt-6 text-brand-700" />
-            </div>
-          </div>
-          <div className="rounded-card bg-cream px-6 pt-8 md:col-span-6">
-            <p className="font-semibold text-brand-900">Garis gedung <span className="font-normal text-ink/60">BuildingLine</span></p>
-            <BuildingLine className="mx-auto mt-6 max-w-3xl text-brand-900/70" />
-          </div>
-        </div>
-      </Section>
-
-      <Section tone="green" pattern="star">
-        <Label>Ikon</Label>
-        <SectionHeading title="Ikon sendiri" titleLight="dengan aksen emas." description="Garis 1,75 dengan bagian aksen. Beberapa ikon memuat bentuk jendela MSU. Aksen bisa diganti lewat variabel --icon-accent." />
-        <div className="mt-12 grid grid-cols-3 gap-3 sm:grid-cols-5">
-          {Object.entries(icons).map(([name, Icon]) => (
-            <div key={name} className="flex flex-col items-center gap-3 rounded-3xl bg-white/[0.06] px-3 py-6 ring-1 ring-white/10">
-              <Icon className="size-8" />
-              <p className="text-center text-xs text-white/70">{name.replace("Icon", "")}</p>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      <Section tone="cream">
-        <Label>Tombol dan link</Label>
-        <SectionHeading title="Arahkan kursor" titleLight="rasakan responnya." description="Cahaya menyapu tombol saat hover, tombol mengecil sedikit saat ditekan, dan cincin emas muncul saat fokus keyboard." />
-        <div className="mt-12 grid gap-6 lg:grid-cols-2">
-          <Card tone="white">
-            <div className="flex flex-wrap gap-3">
-              <Button href="/infak">Primary</Button>
-              <Button href="/infak" variant="outline">
-                Outline
-              </Button>
-              <Button href="/infak" variant="gold">
-                Gold
-              </Button>
-              <Button arrow={false} variant="outline">
-                Tanpa panah
-              </Button>
-            </div>
-            <p className="mt-8 text-ink/70">
-              Link teks: <TextLink href="/tentang">Profil masjid</TextLink> atau <TextLink href="/tentang/sejarah" arrow>Baca sejarahnya</TextLink>
-            </p>
-          </Card>
-          <Card tone="green" pattern="star">
-            <div className="flex flex-wrap gap-3">
-              <Button href="/infak" variant="gold">
-                Gold di latar gelap
-              </Button>
-              <Button href="/infak" variant="light">
-                Light
-              </Button>
-              <Button href="/infak" variant="ghost">
-                Ghost di atas foto
-              </Button>
-            </div>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Pill icon={IconClock} tone="dark">
-                Pill gelap
-              </Pill>
-              <Pill icon={IconLocation}>Pill terang</Pill>
-            </div>
-          </Card>
-        </div>
-      </Section>
-
-      <ContentCardsDemo />
-
-      <HeroAltDemo />
-
-      <Section id="komposisi" tone="white">
-        <Label>Komposisi</Label>
-        <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-          <SectionHeading title="Deretan card" titleLight="yang tidak kaku." description="StaggerGrid menurunkan item genap. Campur card bergambar dengan card warna supaya ritmenya hidup." />
-          <Button href="/program" variant="outline" className="self-start lg:self-auto">
-            Semua program
-          </Button>
-        </div>
+      <Section>
+        <SectionHeading size="lg" title="Susunan" titleLight="satu halaman." />
         <div className="mt-16">
-          <StaggerGrid>
-            <ArchCard href="/program" image={{ src: "/images/msu-windows.jpg", alt: "Jendela gedung MSU" }} title="Kajian rutin" description="Senin dan Kamis pukul 16.30." badge={{ icon: IconCalendar, label: "Mingguan" }} />
-            <ArchCard href="/program" shape="dome" image={{ src: "/images/msu-facade.jpg", alt: "Fasad gedung Syamsul Ulum" }} title="Tahsin Al-Qur'an" description="Perbaiki bacaan bersama pengajar." badge={{ icon: IconQuran, label: "Terbuka" }} />
-            <Card tone="green" pattern="star" className="aspect-[3/4]">
-              <div className="flex h-full flex-col justify-between">
-                <span className="grid size-14 place-items-center rounded-2xl bg-gold-400 text-brand-950 [--icon-accent:var(--color-white)]">
-                  <IconCommunity className="size-7" />
-                </span>
-                <div>
-                  <p className="text-2xl font-bold">Kader &amp; mentoring</p>
-                  <p className="mt-2 text-white/70">Tumbuh bersama keluarga besar Syamsul &apos;Ulum.</p>
-                </div>
-              </div>
-            </Card>
-            <ArchCard href="/layanan" image={{ src: "/images/msu-building.jpg", alt: "Gedung Masjid Syamsul Ulum" }} title="Peminjaman fasilitas" description="Ajukan lewat aplikasi peminjaman." badge={{ icon: IconKey, label: "Online" }} />
-          </StaggerGrid>
+          <Steps
+            steps={[
+              { title: "Buka dengan foto", description: "PhotoSection hero: satu foto asli, satu judul, satu kalimat." },
+              { title: "Sambungkan dengan langit", description: "Sky to=\"cream\" membawa halaman dari malam ke siang." },
+              { title: "Sampaikan isinya", description: "Dua sampai empat Section krem, masing-masing satu komponen utama." },
+              { title: "Tutup di malam hari", description: "Sky to=\"night\", lalu ajakan. Footer menyambung sendiri." },
+            ]}
+          />
         </div>
-      </Section>
-
-      <Section tone="cream" pattern="star">
-        <SectionHeading title="Bento untuk" titleLight="cerita singkat." description="Satu foto besar, satu angka, dan satu card warna sudah cukup. Hindari empat card berukuran sama." />
-        <div className="mt-14 grid gap-4 md:grid-cols-6 md:grid-rows-2">
-          <div className="relative min-h-80 overflow-hidden rounded-card md:col-span-3 md:row-span-2">
-            <Image src="/images/msu-building.jpg" alt="Gedung Masjid Syamsul Ulum" fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
-            <div className="absolute inset-0 bg-linear-to-t from-brand-950/85 via-brand-950/20 to-transparent" />
-            <div className="absolute inset-x-0 bottom-0 p-8 text-white">
-              <Pill icon={IconMosque} tone="dark">
-                Gate 4 Telkom University
-              </Pill>
-              <p className="mt-4 max-w-sm text-3xl leading-tight font-extrabold tracking-tight">Ruang ibadah dan tumbuh bersama.</p>
-            </div>
+        <div className="mt-32 grid gap-12 lg:grid-cols-2 lg:items-end">
+          <SectionHeading title="Pilih menurut" titleLight="isi yang dibawa." description="Mulai dari apa yang ingin disampaikan, baru pilih komponennya. Jangan memakai komponen yang sama dua kali di satu halaman." />
+          <div className="text-brand-900">
+            <HoverList items={index} />
           </div>
-          <Card tone="gold" className="md:col-span-2">
-            <p className="text-6xl font-extrabold tracking-[-0.04em]">2026–29</p>
-            <p className="mt-3 font-semibold">Masa khidmat DKM</p>
-          </Card>
-          <Card tone="mint" pattern="arches" fade="bottom" className="md:col-span-1">
-            <IconQuran className="size-9 text-brand-900" />
-            <p className="mt-6 font-bold text-brand-900">Tahsin</p>
-          </Card>
-          <Card tone="green" pattern="star" className="md:col-span-3">
-            <div className="flex h-full flex-col justify-between gap-6 sm:flex-row sm:items-end">
-              <div className="flex flex-col gap-3">
-                <InfoRow icon={IconCalendar}>Senin dan Kamis</InfoRow>
-                <InfoRow icon={IconClock}>Ba&apos;da Maghrib</InfoRow>
-              </div>
-              <Button href="/kabar" variant="gold">
-                Jadwal
-              </Button>
-            </div>
-          </Card>
         </div>
       </Section>
 
+      <Section>
+        <Demo
+          name="Timeline"
+          use="untuk cerita berurutan waktu."
+          rule="Ringkasannya langsung terbaca, naskah panjang dibuka lewat Baca lengkap. Tiga sampai enam tahun."
+          code={`<Timeline items={[
+  { year: "1994", date: "28 September 1994",
+    title: "Pemancangan tiang pertama",
+    summary: "…", detail: [paragraf] },
+]} />`}
+        >
+          <Timeline items={timeline} />
+        </Demo>
+
+        <Demo
+          name="WindowGallery"
+          use="untuk dokumentasi foto."
+          rule="Jendela MSU yang dipilih melebar. Tiga sampai enam foto yang tajam dengan keterangan pendek."
+          code={`<WindowGallery
+  label="Suasana masjid"
+  photos={[{ src, alt, caption }]}
+/>`}
+        >
+          <WindowGallery label="Suasana Masjid Syamsul ‘Ulum" photos={photos} />
+        </Demo>
+
+        <Demo
+          name="Rail"
+          use="untuk deret lebih dari empat."
+          rule="Berisi PersonCard, NewsCard, atau item lain. Geser dengan jari, trackpad, atau tombol panah."
+          code={`<Rail label="Ketua DKM dari masa ke masa">
+  {people.map((p) => <PersonCard key={p.role} {...p} />)}
+</Rail>`}
+        >
+          <Rail label="Ketua DKM dari masa ke masa">
+            {chairmen.map((person) => (
+              <PersonCard key={person.role} {...person} />
+            ))}
+          </Rail>
+        </Demo>
+
+        <Demo
+          name="EventRow"
+          use="untuk agenda dan kajian."
+          rule="Baris besar tanpa kotak. Paling banyak lima baris, agenda terdekat di atas. Contoh ini hanya peraga."
+          code={`<EventRow title="Kajian sore Plaza MSU"
+  date="2026-12-21" time="16.30 WIB"
+  location="Plaza MSU" href="/kabar/…" />`}
+        >
+          {events.map((event) => (
+            <EventRow key={event.title} {...event} />
+          ))}
+        </Demo>
+
+        <Demo
+          name="NewsCard"
+          use="untuk kabar."
+          rule="Satu kabar utama di atas, sisanya tiga kolom atau di dalam Rail. Fotonya bersih, tanpa label di atasnya."
+          code={`<NewsCard featured title category
+  date="2026-09-04" image={{ src, alt }}
+  excerpt href />`}
+        >
+          <NewsCard
+            featured
+            category="Pengumuman"
+            title="Ketua DKM Syamsul ‘Ulum masa khidmat 2026-2029"
+            excerpt="Selamat menjalankan amanah kepengurusan."
+            date="2026-09-03"
+            image={{ src: "/images/msu-building.jpg", alt: "Gedung Masjid Syamsul ‘Ulum di antara pepohonan" }}
+            href="#newscard"
+          />
+          <div className="mt-20 grid gap-x-8 gap-y-14 md:grid-cols-3">
+            <NewsCard category="Fasilitas" title="Dispenser air minum tersedia di Masjid Syamsul ‘Ulum TULT" date="2026-09-04" image={{ src: "/images/home/hall.jpg", alt: "Ruang utama masjid" }} href="#newscard" />
+            <NewsCard category="Rekrutmen" title="Open recruitment Badan Mentoring generasi 15" date="2026-09-09" image={{ src: "/images/home/saf.jpg", alt: "Jamaah dalam satu saf" }} href="#newscard" />
+            <NewsCard category="Kegiatan" title="Islamic Festival 2026: Beyond the Classroom" date="2026-09-18" image={{ src: "/images/home/plaza.jpg", alt: "Plaza masjid" }} href="#newscard" />
+          </div>
+        </Demo>
+
+        <Demo
+          name="Button"
+          use="jendela yang menyala."
+          rule="Saat disentuh, lampu di jendelanya menyala, cahayanya tumpah, dan hurufnya menebal. Satu aksi utama per layar, label paling banyak tiga kata."
+          code={`<Button href icon={IconKey}>Pinjam ruang</Button>
+<Button href variant="outline">Lihat struktur</Button>
+<TextLink href arrow>Baca sejarah lengkap</TextLink>`}
+        >
+          <div className="flex flex-wrap items-center gap-4">
+            <Button href="#button" icon={IconKey}>
+              Pinjam ruang
+            </Button>
+            <Button href="#button" variant="outline">
+              Lihat struktur
+            </Button>
+            <Button href="#button" variant="gold" icon={IconDonation}>
+              Infak
+            </Button>
+            <Button disabled>Belum dibuka</Button>
+            <span className="ml-4">
+              <TextLink href="#button" arrow>
+                Baca sejarah lengkap
+              </TextLink>
+            </span>
+          </div>
+          <div data-dark className="relative isolate mt-10 flex flex-wrap items-center gap-4 overflow-hidden rounded-card bg-night px-7 py-16 text-white sm:px-12 sm:py-24">
+            <Image src="/images/home/dusk.jpg" alt="" fill sizes="100vw" className="-z-10 object-cover object-[50%_72%] opacity-70" />
+            <Button href="#button" variant="gold" icon={IconDonation}>
+              Infak
+            </Button>
+            <Button href="#button" variant="ghost" icon={IconLocation}>
+              Rute ke masjid
+            </Button>
+            <Button href="#button" variant="light">
+              Lihat pengurus
+            </Button>
+            <span className="flex gap-3 sm:ml-4">
+              <IconButton label="Instagram" icon={IconInstagram} href="#button" />
+              <IconButton label="WhatsApp" icon={IconWhatsapp} href="#button" />
+            </span>
+          </div>
+        </Demo>
+      </Section>
+
+      <Sky to="night" />
+
+      <Section tone="night">
+        <Demo
+          name="HoverList"
+          use="untuk daftar nama."
+          rule="Nama pendek yang menebal saat disentuh. Baris tanpa href tampil redup, misalnya layanan yang segera hadir."
+          code={`<HoverList items={[
+  { label: "Peminjaman ruang", href: url },
+  { label: "PRADA", note: "Segera hadir" },
+]} />`}
+        >
+          <div className="max-w-3xl">
+            <HoverList
+              items={[
+                { label: "Peminjaman ruang", note: "syamsululum.site", href: "https://syamsululum.site" },
+                { label: "PRADA", note: "Segera hadir" },
+                { label: "Manajemen kader", note: "Segera hadir" },
+              ]}
+            />
+          </div>
+        </Demo>
+
+        <Demo
+          name="DonationCard"
+          use="untuk program infak."
+          rule="Cahaya di jendela naik setinggi dana yang terkumpul. Angkanya harus data asli. Contoh ini hanya peraga."
+          code={`<DonationCard title description
+  collected={32450000} target={50000000}
+  href="/infak/…" />`}
+        >
+          <div className="grid gap-16 lg:grid-cols-2">
+            <DonationCard title="Operasional masjid" description="Listrik, air, dan kebersihan untuk jamaah setiap hari." collected={32450000} target={50000000} href="#donationcard" />
+            <DonationCard title="Takjil Senin dan Kamis" description="Hidangan berbuka bagi jamaah yang berpuasa sunnah." collected={4200000} target={15000000} href="#donationcard" />
+          </div>
+        </Demo>
+
+        <Demo
+          name="Quote"
+          use="untuk ayat dan hadis."
+          rule="Sendirian di section yang lapang, paling banyak satu per halaman. Teks Arabnya wajib dicek ke sumber."
+          code={`<Quote arabic="…" translation="…"
+  source="HR. Bukhari dan Muslim" />`}
+        >
+          <Quote
+            arabic="صَلاَةُ الْجَمَاعَةِ أَفْضَلُ مِنْ صَلاَةِ الْفَذِّ بِسَبْعٍ وَعِشْرِينَ دَرَجَةً"
+            translation="Shalat berjamaah itu lebih utama daripada shalat sendirian dengan 27 derajat."
+            source="HR. Bukhari dan Muslim"
+          />
+        </Demo>
+      </Section>
+
+      <Section tone="night" id="ikon">
+        <SectionHeading size="lg" title="Ikon" titleLight="dan geraknya." description="Bidang tebal bertemu garis tipis, dan emas selalu berarti cahaya. Geraknya mengikuti arti ikonnya." />
+        <ul className="mt-20 grid grid-cols-2 gap-x-6 gap-y-14 sm:grid-cols-3 lg:grid-cols-4 lg:gap-y-20">
+          {iconList.map(({ name, use, motion, Icon }) => (
+            <li key={name} data-icon-host>
+              <Icon className="size-16 sm:size-20" />
+              <p className="mt-7 text-lg font-bold tracking-tight">{use}</p>
+              <p className="mt-1 text-white/70">{motion}</p>
+              <p className="mt-2 font-mono text-sm text-gold-400">{name}</p>
+            </li>
+          ))}
+        </ul>
+        <ul className="mt-24 flex flex-wrap gap-10">
+          {interfaceIcons.map((Icon, i) => (
+            <li key={i} data-icon-host className="p-2">
+              <Icon className="size-8" />
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <Section tone="night">
+        <SectionHeading size="lg" title="Bahan" titleLight="dasar." />
+        <div className="mt-20">
+          <Reference title="Warna">
+            <ul className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 lg:grid-cols-6">
+              {colors.map((color) => (
+                <li key={color.name}>
+                  <span className="shape-window block bg-white/25 p-px">
+                    <span className={`shape-window block aspect-[3/4] ${color.className}`} />
+                  </span>
+                  <p className="mt-4 font-bold">{color.name}</p>
+                  <p className="text-white/70">{color.use}</p>
+                </li>
+              ))}
+            </ul>
+          </Reference>
+          <Reference title="Huruf">
+            <p className="display">
+              Tebal <span>bertemu tipis.</span>
+            </p>
+            <p className="mt-6 max-w-[34rem] text-lg leading-relaxed text-white/80">
+              Plus Jakarta Sans. Judul besar 800 dan 200, judul biasa sama tetapi lebih kecil, teks isi 18 px. Pasangan bobot itu juga dipakai sebagai interaksi.
+            </p>
+          </Reference>
+        </div>
+      </Section>
     </>
   );
 }

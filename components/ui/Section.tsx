@@ -3,27 +3,31 @@ import { Pattern } from "./Pattern";
 
 type SectionProps = {
   children: React.ReactNode;
-  tone?: "white" | "cream" | "mint" | "green" | "gold";
-  pattern?: "star" | "roster" | "arches";
+  tone?: "cream" | "white" | "night" | "green";
+  pattern?: "star" | "roster";
   fade?: "none" | "bottom" | "right" | "center";
   id?: string;
 };
 
 const tones = {
-  white: { bg: "bg-white", pattern: "text-brand-900/[0.05]" },
   cream: { bg: "bg-cream", pattern: "text-brand-900/[0.06]" },
-  mint: { bg: "bg-brand-100", pattern: "text-brand-900/[0.07]" },
+  white: { bg: "bg-white", pattern: "text-brand-900/[0.05]" },
+  night: { bg: "bg-night text-white", pattern: "text-white/[0.05]" },
   green: { bg: "bg-brand-900 text-white", pattern: "text-white/[0.07]" },
-  gold: { bg: "bg-gold-400 text-brand-950", pattern: "text-brand-950/[0.08]" },
 };
 
-export function Section({ children, tone = "white", pattern, fade = "none", id }: SectionProps) {
+/**
+ * Section tanpa foto. `cream` untuk membaca (siang), `night` untuk suasana malam.
+ * Pindah dari night ke cream atau sebaliknya selalu lewat `Sky`, supaya tidak ada potongan keras.
+ * `white`, `green`, dan `pattern` hanya dipakai halaman Tentang versi lama.
+ */
+export function Section({ children, tone = "cream", pattern, fade = "none", id }: SectionProps) {
+  const dark = tone === "night" || tone === "green";
+
   return (
-    <section id={id} data-tone={tone} className={`relative overflow-hidden py-20 sm:py-28 ${tones[tone].bg}`}>
+    <section id={id} data-dark={dark || undefined} className={`relative overflow-x-clip py-20 sm:py-28 ${tones[tone].bg}`}>
       {pattern && <Pattern variant={pattern} fade={fade} className={tones[tone].pattern} />}
-      <div className="relative">
-        <Container>{children}</Container>
-      </div>
+      <Container className="relative">{children}</Container>
     </section>
   );
 }

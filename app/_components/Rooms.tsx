@@ -1,11 +1,13 @@
 import Image from "next/image";
+import { IconKey } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
+import { HoverList } from "@/components/ui/HoverList";
 import { rooms } from "@/content/home";
 
 // Masuk lewat jendela tengah gedung di adegan sejarah, lalu ruang utama memenuhi layar.
 export function Rooms() {
   return (
-    <section data-tone="green" data-scene className="scene rooms">
+    <section data-dark data-scene className="scene rooms">
       <span id="ruang" className="scene-anchor" />
       <div className="scene-stage rooms-stage">
         <div className="rooms-photo absolute inset-0">
@@ -17,19 +19,11 @@ export function Rooms() {
             <h2 className="display">
               {rooms.title} <span className="block">{rooms.titleLight}</span>
             </h2>
-            <Button href={rooms.cta.href} variant="gold" className="mt-8">
+            <Button href={rooms.cta.href} variant="gold" icon={IconKey} className="mt-8">
               {rooms.cta.label}
             </Button>
           </div>
-          <ul className="rooms-list">
-            {rooms.list.map((room) => (
-              <li key={room.name}>
-                <a href={rooms.cta.href}>
-                  {room.name} <small>{room.capacity} orang</small>
-                </a>
-              </li>
-            ))}
-          </ul>
+          <HoverList items={rooms.list.map((room) => ({ label: room.name, note: `${room.capacity} orang`, href: rooms.cta.href }))} />
         </div>
       </div>
     </section>

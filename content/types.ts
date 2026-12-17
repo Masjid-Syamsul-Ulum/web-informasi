@@ -28,6 +28,17 @@ export type ImageAsset = {
   alt: string;
 };
 
+export type GalleryPhoto = ImageAsset & { caption: string };
+
+export type TimelineItem = {
+  year: string;
+  date?: string;
+  title: string;
+  summary: string;
+  detail?: string[];
+  image?: ImageAsset;
+};
+
 export type HistoryMilestone = {
   period: string;
   title: string;

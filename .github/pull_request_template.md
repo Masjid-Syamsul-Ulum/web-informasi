@@ -6,7 +6,7 @@
 
 ## Screenshot
 
-<!-- Tampilan HP (375 px) dan desktop (1280 px), atau tulis "tidak ada perubahan tampilan". -->
+<!-- Tampilan HP (375 px) dan laptop (1386 px), atau tulis "tidak ada perubahan tampilan". -->
 
 ## Cara tes
 

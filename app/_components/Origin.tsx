@@ -30,7 +30,7 @@ function Building({ className }: { className: string }) {
 // Fajar 1993 sampai 1996: langit, matahari, gedung, dan angka tahun digerakkan oleh guliran halaman (lihat home.css).
 export function Origin() {
   return (
-    <section data-tone="cream" data-scene className="origin">
+    <section data-scene className="origin">
       <span id="sejarah" className="scene-anchor" />
       <div className="origin-stage">
         <h2 className="sr-only">{origin.title}</h2>

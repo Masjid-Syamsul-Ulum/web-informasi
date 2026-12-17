@@ -1,147 +1,146 @@
-# DESIGN.md — DNA desain web MSU
+# DESIGN.md: cara membuat halaman web MSU
 
-Acuan visual untuk semua halaman. Contoh hidup setiap bagian ada di `/komponen`. Kalau ragu, buka halaman itu dulu.
+Panduan ini untuk siapa pun yang memoles tampilan, termasuk AI. Patokan mutunya adalah **beranda** (`/`). Kalau halamanmu dibuka tepat setelah beranda dan terasa turun kelas, halaman itu belum selesai.
 
-## Karakter
+Contoh hidup setiap komponen ada di `/komponen`. Kodenya di `app/komponen/page.tsx` boleh langsung ditiru.
 
-Web brand untuk masjid kampus: minimalis, hangat, dan sinematik. Prinsip utamanya **sedikit bicara, banyak memperlihatkan**.
+## Lima prinsip
 
-- **Satu layar, satu visual, satu kalimat.** Judul paling banyak enam kata. Kalau sebuah section butuh paragraf, kemungkinan besar isinya milik halaman lain.
-- **Visualnya milik MSU.** Foto asli masjid, jendela, kanopi, dan garis gedungnya. Bukan foto stok atau ilustrasi yang bisa dipakai masjid mana saja.
-- **Minimalis bukan polos.** Setiap section punya satu hal yang menarik dilihat dan satu hal yang bereaksi saat disentuh.
-- **Tetap informatif.** Jam, tempat, dan tombol yang dicari pengunjung harus terbaca tanpa berpikir.
-- **Tanpa potongan keras.** Warna bagian bawah sebuah section bertemu dengan warna bagian atas section berikutnya.
+1. **Satu layar, satu visual, satu kalimat.** Judul paling banyak enam kata, penjelasan paling banyak 25 kata. Naskah panjang tetap ada, tetapi dibuka lewat "Baca lengkap".
+2. **Foto asli MSU jadi pemeran utama.** Besar, memenuhi layar, tanpa tempelan apa pun di atasnya selain judul. Bukan foto stok, bukan ilustrasi umum.
+3. **Dua suasana: malam dan siang.** Malam (`night`) untuk foto, ajakan, dan footer. Siang (`cream`) untuk membaca. Perpindahannya selalu lewat `Sky`, jadi tidak pernah ada potongan warna yang keras.
+4. **Gerak punya arti.** Lampu menandai pilihan, matahari menandai waktu, huruf menebal menandai sentuhan. Jangan membuat semua elemen muncul dari bawah.
+5. **Minimalis, bukan polos.** Setiap section punya satu hal yang indah dilihat dan satu hal yang bereaksi saat disentuh.
 
-## Warna
+## Susunan satu halaman
 
-| Token | Pakai untuk |
+```tsx
+<>
+  <PhotoSection hero image={…}>               {/* malam: satu judul lg, satu kalimat */}
+    <SectionHeading level={1} size="lg" title="…" titleLight="…" description="…" />
+  </PhotoSection>
+  <Sky to="cream" />                           {/* pagi */}
+  <Section>…</Section>                         {/* siang: dua sampai empat section, satu komponen utama per section */}
+  <Section>…</Section>
+  <Sky to="night" />                           {/* senja */}
+  <Section tone="night">…</Section>            {/* satu ajakan, boleh didahului Rail. Footer menyambung sendiri */}
+</>
+```
+
+Header otomatis transparan di atas `PhotoSection hero`. Halaman pendek boleh berhenti setelah hero dan satu section.
+
+## Pilih komponen menurut isinya
+
+| Yang ingin disampaikan | Pakai |
 |---|---|
-| `brand-900` #005124 | Identitas, judul, latar section gelap |
-| `brand-700` #0F7C3F | Bagian judul tipis, aksen hijau |
-| `brand-950` #00381A | Hover dan kedalaman |
-| `brand-100` #E4F1E8 | Latar lembut |
-| `gold-400` #F2B441 | Sorotan: tombol di latar gelap, badge, aksen ikon |
-| `cream` #F8F4EC | Latar halaman |
-| `night` #04120B | Latar malam: foto hero, beranda bagian gelap, footer, menu HP |
-| `dusk` #150B05 | Bayangan di atas foto siang dan sore supaya teks terbaca |
-| `sunlight` #FFF3D6 | Titik cahaya, misalnya matahari di jadwal sholat |
-| `surface` #F4F4F4, `ink` #202020 | Netral dan teks isi |
+| Membuka halaman, momen besar | `PhotoSection` |
+| Pindah dari gelap ke terang atau sebaliknya | `Sky` |
+| Cerita berurutan waktu | `Timeline` |
+| Dokumentasi foto | `WindowGallery` |
+| Orang | `Rail` berisi `PersonCard` |
+| Agenda dan kajian | `EventRow` |
+| Kabar | `NewsCard`, satu `featured` lalu tiga kolom |
+| Daftar nama: layanan, ruang, program, divisi | `HoverList` |
+| Alur berurutan | `Steps` |
+| Infak | `DonationCard` |
+| Ayat atau hadis | `Quote` |
+| Deretan logo | `LogoStrip` |
+| Aksi | `Button`, `IconButton`, `TextLink` |
 
-- Hijau adalah warna utama. Emas dipakai seperlunya untuk hal yang ingin ditonjolkan.
-- Jangan pakai emas untuk teks di atas putih karena kontrasnya kurang.
-- Section berganti latar `white`, `cream`, dan `green` supaya halaman tidak terasa putih kosong.
+Aturan pakainya tertulis di komentar atas tiap komponen. Baca dulu sebelum memakai.
 
-## Tipografi
+- Jangan memakai komponen utama yang sama dua kali di satu halaman. Kecuali `PhotoSection`: satu `hero`, satu lagi di tengah.
+- Datanya sedikit? Buat halaman pendek yang rapi: hero, satu section, ajakan. Jangan menambah isi supaya terlihat penuh.
+- `Card`, `ArchFrame`, dan `Pattern` bertanda `@deprecated`. Ganti saat memoles halaman yang masih memakainya.
+- Kalau tidak ada yang cocok, susun dulu dari teks besar, foto, dan ruang kosong. Komponen baru hanya kalau memang dibutuhkan, dan harus mengambil bentuk atau cahaya dari gedung MSU.
 
-Plus Jakarta Sans (`next/font`). Judul memakai pasangan tebal dan tipis: 800 dan 300 di halaman dalam (komponen `SectionHeading`, props `title` + `titleLight`), 800 dan 200 di beranda (kelas `display`). Pasangan bobot ini juga dipakai untuk interaksi, misalnya nama ruang yang menebal saat disentuh. Teks isi 18 px dengan jarak baris lega.
+## Warna, huruf, dan cahaya
+
+- **Latar:** `night` #04120B dan `cream` #F8F4EC. `white` dan `green` hanya sisa halaman lama.
+- **Teks:** `brand-900` #005124 untuk judul di krem, putih di malam. Teks isi `text-ink/75` atau `on-dark:text-white/80`.
+- **Emas** `gold-400` #F2B441 adalah cahaya: lampu, matahari, dan satu tombol utama. Jangan untuk teks di atas krem.
+- **`dusk`** #150B05 untuk bayangan di atas foto, hanya di sisi yang ada teksnya.
+- **Varian `on-dark:`** berlaku otomatis di dalam elemen `data-dark` (`Section tone="night"`, `PhotoSection`).
+- **Huruf:** Plus Jakarta Sans. Judul selalu pasangan tebal 800 dan tipis 200 dengan warna yang sama, lewat `SectionHeading`. `size="lg"` satu kali per layar.
+- Jangan menulis hex atau nilai acak di komponen. Token ada di `app/globals.css`, gaya komponen bersama di `app/ui.css`, dan yang khusus beranda di `app/home.css`.
+
+## Foto
+
+- Foto besar minimal lebar 1600 px. Yang lebih kecil (misalnya `images/sejarah/`, 1024 px) hanya untuk `WindowGallery` dan `Timeline`.
+- Samakan warnanya: cahaya hangat, bayangan hijau tua untuk malam atau cokelat tua untuk siang.
+- Foto besar yang tersedia baru lima, jadi pembuka tiap halaman sudah dibagi supaya tidak kembar:
+
+  | Halaman | Foto pembuka |
+  |---|---|
+  | Sejarah | `images/msu-building.jpg` (gedung dan taman) |
+  | Tentang, Layanan | `images/home/hall.jpg` (ruang utama) |
+  | Program | `images/home/plaza.jpg` (plaza) |
+  | Infak, Struktur | `images/home/saf.jpg` (jamaah) |
+  | Kabar | `images/home/dusk.jpg` (masjid saat Maghrib) |
+
+- `alt` menjelaskan yang terlihat di foto ("Dinding gedung dengan tulisan Syamsul 'Ulum"), bukan "Dokumentasi 1".
+- Kalau fotonya belum ada, tulis kebutuhannya di PR. Jangan diganti gambar buatan AI atau foto stok.
+
+## Tombol
+
+Tombol adalah **jendela MSU di malam hari**. Diam: jendelanya gelap. Disentuh, difokus, atau ditekan: cahaya mengembang dari dalam jendela sampai ke badan tombol, hurufnya menebal, dan ikonnya beraksi.
+
+- `Button` untuk aksi berlabel, `IconButton` untuk ikon saja (berupa jendela utuh), `TextLink` untuk aksi ringan di dalam atau sesudah teks. Jangan membuat tombol lain.
+- **Satu `gold` per layar.** Di latar gelap pasangannya `ghost`, di latar krem pakai `primary` dan `outline`. `light` hanya untuk halaman lama.
+- Beri `icon` kalau artinya pas. Tanpa `icon`, jendelanya berisi panah.
+- **Cahaya hanya bergerak satu arah:** naik saat disentuh, turun saat dilepas. Jangan ada kedip, denyut, atau bagian yang hilang lalu muncul lagi.
+- Sudutnya `rounded-control`, sama di semua tombol. Jangan diubah lewat `className`; pakai `className` hanya untuk jarak.
+
+## Ikon
+
+Ikon dari `components/icons`, tanpa library. Semuanya mengikuti satu rumus: **satu ikon, satu lampu, satu gerak**.
+
+- **Bentuk:** bidang tebal (`solid`) bertemu garis tipis (`thin`), seperti judulnya. Sudut tegas seperti bingkai jendela MSU, bukan ujung membulat.
+- **Lampu:** tepat satu bagian emas (`light`), dan artinya selalu cahaya atau pusat perhatian. Di tombol emas, lampunya otomatis putih.
+- **Gerak:** sekali saat disentuh atau difokus, dan menceritakan artinya: koin masuk kotak infak, kunci berputar, saf merapat. Bukan sekadar membesar atau bergoyang. Geraknya ditulis di `app/icons.css`.
+- **Pemicu:** otomatis di dalam `a`, `button`, dan `summary`. Di tempat lain, beri `data-icon-host` pada pembungkusnya.
+- **Pemakaian:** di tombol yang artinya pas (`<Button icon={IconKey}>`), atau besar sebagai visual utama. Jangan menaruh ikon kecil di setiap poin, dan jangan dibungkus kotak atau lingkaran berwarna.
+- **Ikon baru:** gambar di grid 24 dari benda yang nyata di masjid, beri satu `light` dan satu gerak, lalu daftarkan di `app/komponen/_components/icon-list.ts`. Cek di ukuran 18 px dan 80 px.
 
 ## Nada tulisan
 
 Baku, tenang, dan hangat. Tulis seperti pengurus masjid yang menyambut tamu, bukan seperti iklan.
 
-- Sebut hal yang nyata: nama, tempat, jam, orang. Contoh: "Kajian sore Senin dan Kamis", "Berawal dari Musholla Ashabul Kahfi".
-- Utamakan istilah yang memang hidup di masjid, misalnya "memakmurkan masjid" dan "rapatkan saf".
-- Uji setiap judul: kalau bisa dipasang di web masjid mana pun tanpa diubah, cari yang lebih tepat.
-- Hindari slogan berpasangan ("satu X, banyak Y"), judul tanya jawab, dan bahasa gaul.
+| Kurang tepat | Lebih tepat | Alasannya |
+|---|---|---|
+| Satu atap, banyak kebaikan. | Bersama memakmurkan masjid. | Slogan bisa dipakai siapa saja, istilah ini hidup di masjid |
+| Punya acara? Di sini aja. | Ruang untuk kegiatan jamaah. | Gaya iklan dan bahasa gaul |
+| Perjalanan Pendirian | Berawal dari Musholla Ashabul Kahfi. | Judul umum, bukan cerita MSU |
 
-## Foto
+- Sebut hal yang nyata: nama, tempat, tahun, jam.
+- Uji setiap judul: kalau bisa dipasang di web masjid lain tanpa diubah, cari yang lebih tepat.
+- Boleh meringkas naskah di `content/`, tetapi jangan mengarang fakta, angka, jadwal, kutipan, atau dalil. Yang belum ada, tanyakan atau tulis di PR.
+- Label tombol paling banyak tiga kata.
+- Jangan memakai tanda pisah panjang (—). Rentang tahun memakai tanda hubung: 2026-2029.
 
-- Pakai foto asli MSU dan biarkan memenuhi layar. Jangan menaruh badge, label, atau bingkai di atasnya.
-- Warnanya disamakan: cahaya hangat, bayangan hijau tua untuk malam atau cokelat tua untuk siang dan sore.
-- Supaya teks terbaca, beri bayangan `night` atau `dusk` hanya di sisi yang ada teksnya.
-- Foto beranda ada di `public/images/home/`. Foto asalnya dari galeri situs WordPress MSU.
+## Yang membuat halaman terlihat buatan AI
 
-## Bentuk khas
+Kalau salah satu ini muncul, ganti:
 
-Semua diturunkan dari gedung MSU:
+- Deretan card seragam, card di dalam card, kotak berlatar untuk setiap paragraf.
+- Label kecil di atas judul, badge atau pill di atas foto, nomor 01 02 03 sebagai hiasan.
+- Deretan angka statistik, ikon di dalam kotak di setiap poin.
+- Judul generik ("Kenali Lebih Dalam", "Visi, Misi dan Fungsi") dengan paragraf di bawahnya, berulang di setiap section.
+- Gradient ungu atau biru, kaca buram, blob, partikel.
+- Dua section berurutan dengan susunan yang sama, atau warna latar yang berganti tiba-tiba.
 
-- **Jendela** (`shape-window`, `ArchFrame shape="window"`): badan tegak dengan atap runcing, meniru jendela gedung.
-- **Kubah** (`ArchFrame shape="dome"`): atap setengah lingkaran.
-- **Aksen** (`ArchFrame accent`): bayangan bentuk yang sama berwarna emas di belakang gambar.
-- **Pola** (`Pattern`, prop `pattern` di `Section`/`Card`): `star` (bintang delapan), `roster` (dinding berlubang gedung MSU), `arches` (deret jendela kecil).
-- **Garis jendela bertingkat** (`ArchRings`): dekorasi di belakang foto atau kutipan.
-- **Deret jendela** (`WindowRow`): tepi atas section, dipakai di footer.
-- **Garis gedung** (`BuildingLine`): ilustrasi fasad dari Figma, untuk footer, menu HP, dan adegan sejarah.
-- **Kanopi plaza** (`shapes/canopy.svg`): rangka baja melengkung di depan masjid, dipakai sebagai atap di section lembaga.
-- **Logo** (`Logo`): logo resmi versi SVG. Warnanya mengikuti `text-*`.
+## Periksa sebelum selesai
 
-Aset ada di `public/shapes/` dan `public/images/`.
+Jalankan halamannya dan lihat tangkapan layarnya, jangan hanya membaca kode. Cek di 375 px dan 1386 px, gulir dari atas sampai bawah.
+
+- [ ] Layar pertama: foto memenuhi layar, judul terbaca, tidak ada paragraf panjang.
+- [ ] Setiap layar punya satu hal yang langsung menarik mata. Kalau ada layar yang hanya teks dan kotak, susun ulang.
+- [ ] Tidak ada dua section dengan susunan yang sama, dan tidak ada potongan warna yang keras.
+- [ ] Semua judul enam kata atau kurang dan lolos uji "hanya milik MSU". Label tombol tiga kata atau kurang.
+- [ ] Semua fakta masih ada. Memoles berarti memindahkan naskah panjang ke "Baca lengkap", bukan menghapusnya.
+- [ ] Hover, tombol Tab, dan reduced motion berfungsi, dan tidak ada yang meluber ke samping.
+- [ ] Dibandingkan berdampingan dengan beranda: terasa dari web yang sama.
 
 ## Beranda
 
-Beranda bercerita tentang satu hari di MSU, dari Maghrib ke Maghrib: hero (Maghrib), lembaga (malam), sejarah (fajar), ruang (siang), kajian (sore), penutup (Maghrib lagi). Section baru di beranda perlu punya tempat di alur ini.
-
-- Teksnya di `content/home.ts`, geraknya di `app/home.css`, komponennya di `app/_components/`.
-- Adegan yang menempel di layar memakai kelas `scene`. Lamanya diatur `--enter`, `--hold`, dan `--leave`.
-- Setiap adegan harus tetap terbaca tanpa animasi. Coba dengan pengaturan reduced motion.
-
-## Latar
-
-Jangan memakai kombinasi latar yang sama berturut-turut. Pilih dari:
-
-- Nada `Section`: `white`, `cream`, `mint`, `green`, `gold`.
-- Pola: `star`, `roster`, `arches`, atau tanpa pola.
-- Arah pudar (`fade`): `bottom`, `right`, `center`, atau penuh.
-
-Contoh urutan halaman: hero `green` + `star` pudar tengah → `white` → `cream` + `roster` pudar kanan → `mint` + `arches` pudar bawah → `white` → footer. Untuk hero, pakai foto dalam `ArchFrame` atau foto penuh dengan gradasi hijau.
-
-## Ikon
-
-Pakai ikon dari `components/icons`. Jangan memasang library ikon. Ikon digambar di grid 24 dengan garis 1,75 dan memiliki bagian aksen yang warnanya diatur lewat `--icon-accent` (default emas). Beberapa ikon memuat bentuk jendela MSU. Ikon baru mengikuti aturan yang sama.
-
-## Komponen
-
-| Komponen | Kegunaan |
-|---|---|
-| `Section` | Pembungkus section: `tone` white/cream/green, `pattern` |
-| `SectionHeading` | Judul tebal + tipis, otomatis menyesuaikan latar gelap |
-| `Button` | Varian primary, gold, outline, light, dan ghost untuk di atas foto |
-| `TextLink` | Link teks dengan garis bawah yang tumbuh, `arrow` untuk menambah panah |
-| `Logo` | Logo resmi, warnanya mengikuti `text-*` |
-| `Card` | Card dasar: `tone` white/cream/green/gold, `pattern` |
-| `ArchCard` | Card berbingkai jendela atau kubah, dengan badge |
-| `Pill` | Badge berikon untuk label pendek atau label melayang |
-| `InfoRow` | Baris ikon + teks untuk tanggal, jam, lokasi, dan kontak |
-| `StaggerGrid` | Grid 4 kolom dengan item genap turun, supaya tidak kaku |
-| `LogoStrip` | Deretan logo wajihah atau mitra, berwarna saat hover |
-
-Card konten ada di `components/cards/`:
-
-| Card | Kegunaan |
-|---|---|
-| `EventCard` | Agenda atau kajian. Tanggal di dalam jendela, jam dan lokasi |
-| `NewsCard` | Kabar, dengan tab kategori berbentuk jendela. `featured` untuk kabar utama |
-| `PrayerTimesCard` | Jadwal sholat dalam card beratap kubah, waktu berikutnya disorot emas |
-| `DonationCard` | Program infak dengan progres dan penanda jendela |
-| `ServiceCard` | App MSU di subdomain lain. Tanpa `url` tampil sebagai Segera hadir |
-| `Steps` | Alur bernomor, misalnya alur peminjaman |
-| `QuoteCard` | Hadis atau ayat dengan teks Arab (Amiri) |
-
-## Layout
-
-- Hindari deretan card yang semuanya berukuran sama. Pakai `StaggerGrid`, campur card bergambar dengan card warna, atau susun bento (satu foto besar, satu angka, satu card warna).
-- Gambar boleh keluar dari grid.
-- Di HP semua kembali satu kolom. Cek di 375 px.
-
-## Interaksi
-
-| Elemen | Hover | Tekan | Fokus keyboard |
-|---|---|---|---|
-| `Button` | Cahaya menyapu dari kiri ke kanan, panah berganti | Mengecil 3% | Cincin emas |
-| `TextLink` | Garis bawah tumbuh dari kiri, panah bergeser | | Cincin emas |
-| Menu header | Garis emas meluncur ke menu yang disentuh | | Garis emas dan cincin emas |
-| Jendela lembaga | Lampu berjalan ke jendela itu, rangka atap ikut terang | Sama dengan hover | Bingkai emas |
-| Nama ruang | Huruf menebal, yang lain meredup | | Sama dengan hover |
-| `ArchCard`, `NewsCard` | Gambar zoom 5%, judul berganti warna | | Cincin emas |
-| `EventCard` | Card terangkat, jendela tanggal menjadi emas, panah berputar | | Cincin emas |
-| `ServiceCard` | Latar hijau naik dari bawah, ikon menjadi emas | | Cincin emas |
-
-Gerak harus punya arti: lampu menandai pilihan, matahari menandai waktu, huruf yang merapat mengikuti kata "rapatkan". Interaksi kecil 200 sampai 700 ms, adegan mengikuti guliran. Semuanya dimatikan untuk pengguna yang memilih reduced motion. Jangan menambah animasi fade-up di setiap section.
-
-## Jangan
-
-- Gradient ungu/biru, kartu kaca, blob, partikel, atau glow tanpa sumber cahaya.
-- Deretan angka statistik, badge di atas judul, dan card di dalam card.
-- Teks panjang di landing page.
-- Library ikon atau library UI baru tanpa change OpenSpec.
-- Nilai hex di komponen. Tambah token di `app/globals.css` kalau benar-benar butuh warna baru.
+Beranda punya adegan bertumpuk sendiri (`app/home.css`, kelas `scene`). Itu khusus beranda. Halaman lain memakai susunan di atas, supaya tetap cepat dibuat dan mudah dirawat.

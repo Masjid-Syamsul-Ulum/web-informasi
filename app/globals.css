@@ -1,4 +1,9 @@
 @import "tailwindcss";
+@import "./ui.css" layer(components);
+@import "./icons.css" layer(components);
+
+/* on-dark: gaya di atas latar gelap. Aktif di dalam data-dark, kecuali di dalam card terang (data-light) */
+@custom-variant on-dark (&:is([data-dark], [data-dark] *):not([data-dark] [data-light], [data-dark] [data-light] *));
 
 @theme {
   /* Hijau identitas (variable Figma) dan turunannya */
@@ -20,6 +25,9 @@
   --color-surface: #f4f4f4;
   --color-cream: #f8f4ec;
 
+  /* control: tombol. bar: header, melingkupi tombol dengan jarak 8px */
+  --radius-control: 0.875rem;
+  --radius-bar: 1.375rem;
   --radius-card: 2rem;
 }
 
@@ -58,25 +66,6 @@ html {
   mask: url("/shapes/msu-building-line.svg") no-repeat center / contain;
 }
 
-/* Tombol: cahaya menyapu dari kiri ke kanan saat hover */
-
-.btn::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(105deg, transparent 30%, var(--sheen) 50%, transparent 70%);
-  opacity: 0;
-  translate: -100% 0;
-}
-
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .btn:hover::before {
-    opacity: 0.45;
-    translate: 100% 0;
-    transition: translate 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
-  }
-}
-
 /* Menu: titik cahaya yang berpindah mengikuti menu aktif atau yang disentuh */
 
 .nav-glow {
@@ -110,23 +99,23 @@ html {
   opacity: 0;
 }
 
-/* Header: lebar dan transparan di atas foto hero, lalu merapat menjadi bidang hijau begitu halaman digulir */
+/* Header: lebar dan transparan di atas foto hero, lalu merapat menjadi bidang hijau begitu halaman digulir.
+   Next menyimpan halaman sebelumnya dalam keadaan display: none, jadi hero yang tersembunyi tidak dihitung. */
 
 @supports (animation-timeline: scroll()) {
-  .header-bar[data-over-photo],
-  .header-bar[data-over-photo] .header-surface {
+  body:has(main > [data-hero]:not([style*="display: none"])) :is(.header-bar, .header-surface) {
     animation: header-surface linear both;
     animation-timeline: scroll(root);
     animation-range: 40px 300px;
   }
 
-  .header-bar[data-over-photo] {
+  body:has(main > [data-hero]:not([style*="display: none"])) .header-bar {
     --edge: 0.5rem;
     animation-name: header-gather;
   }
 
   @media (width >= 40rem) {
-    .header-bar[data-over-photo] {
+    body:has(main > [data-hero]:not([style*="display: none"])) .header-bar {
       --edge: 1.5rem;
     }
   }

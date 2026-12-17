@@ -10,8 +10,7 @@ const shapes = {
   dome: "rounded-t-full",
 };
 
-// Bingkai gambar berbentuk jendela MSU (atap runcing) atau kubah (setengah lingkaran).
-// accent menambah bayangan bentuk yang sama berwarna emas di belakangnya.
+/** @deprecated Gaya lama, dipertahankan untuk halaman Tentang. Untuk foto, pakai `PhotoSection` atau `WindowGallery`. */
 export function ArchFrame({ children, shape = "window", accent = false, className = "" }: ArchFrameProps) {
   return (
     <div className={`relative ${className}`}>

@@ -5,11 +5,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { IconClose, IconMenu } from "@/components/icons";
 import { BuildingLine } from "@/components/ui/BuildingLine";
+import { IconButton } from "@/components/ui/IconButton";
 import { Logo } from "@/components/ui/Logo";
 import type { NavItem } from "@/content/types";
-
-const roundButton =
-  "grid size-12 place-items-center rounded-full bg-white/10 text-white ring-1 ring-inset ring-white/25 backdrop-blur-md transition-[scale] active:scale-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400";
 
 export function MobileNav({ siteName, items }: { siteName: string; items: NavItem[] }) {
   const ref = useRef<HTMLDialogElement>(null);
@@ -18,17 +16,13 @@ export function MobileNav({ siteName, items }: { siteName: string; items: NavIte
 
   return (
     <div className="md:hidden">
-      <button type="button" aria-haspopup="dialog" aria-label="Buka menu" onClick={() => ref.current?.showModal()} className={roundButton}>
-        <IconMenu className="size-5" />
-      </button>
-      <dialog ref={ref} aria-label="Menu utama" className="menu m-0 h-dvh max-h-none w-full max-w-none overflow-hidden bg-night px-5 pt-5 text-white">
+      <IconButton label="Buka menu" icon={IconMenu} aria-haspopup="dialog" onClick={() => ref.current?.showModal()} />
+      <dialog ref={ref} data-dark aria-label="Menu utama" className="menu m-0 h-dvh max-h-none w-full max-w-none overflow-hidden bg-night px-5 pt-5 text-white">
         <div className="flex items-center justify-between">
           <Link href="/" aria-label={siteName} onClick={close}>
             <Logo className="h-10" />
           </Link>
-          <button type="button" aria-label="Tutup menu" onClick={close} className={roundButton}>
-            <IconClose className="size-5" />
-          </button>
+          <IconButton label="Tutup menu" icon={IconClose} iconClassName="scale-85" onClick={close} />
         </div>
         <ul className="mt-12 flex flex-col gap-2">
           {items.map((item, i) => (
