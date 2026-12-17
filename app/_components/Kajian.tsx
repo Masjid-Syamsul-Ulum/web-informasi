@@ -5,7 +5,7 @@ import { kajian } from "@/content/home";
 // Jam kajian jatuh sebagai cahaya matahari di lantai plaza, lalu bergeser saat hari makin sore.
 export function Kajian() {
   return (
-    <section data-tone="green" data-scene className="scene kajian">
+    <section data-dark data-scene className="scene kajian">
       <span id="kajian" className="scene-anchor" />
       <div className="scene-stage scene-dissolve">
         <div className="absolute inset-0">

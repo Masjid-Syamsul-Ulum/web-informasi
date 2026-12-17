@@ -6,7 +6,20 @@ Panduan untuk developer dan AI agent (Claude Code, Codex, Cursor, dan lainnya) y
 
 Web utama Masjid Syamsul Ulum (MSU) Telkom University: beranda, profil, program, kabar, layanan, dan infak. Web ini adalah **wadah**. App lain (peminjaman fasilitas, PRADA, manajemen kader, mentoring) berdiri sendiri di subdomain masing-masing dan hanya ditautkan dari sini.
 
-Konteks proyek dan alasan keputusan ada di `openspec/config.yaml` dan folder `openspec/`. DNA desain (warna, bentuk, ikon, interaksi) ada di `DESIGN.md`, dengan contoh hidup di halaman `/komponen`.
+Konteks proyek dan alasan keputusan ada di `openspec/config.yaml` dan folder `openspec/`.
+
+## Tugas tampilan: baca ini dulu
+
+Kalau tugasnya menyentuh tampilan ("rapikan", "poles", "bikin halaman"), kerjakan berurutan:
+
+1. Baca `DESIGN.md` sampai habis. Itu berisi susunan halaman, pilihan komponen, nada tulisan, dan daftar periksa.
+2. Jalankan `npm run dev`, lalu lihat `/` (patokan mutu) dan `/komponen` (contoh hidup). Kalau kamu AI yang tidak bisa membuka browser, baca `app/komponen/page.tsx`.
+3. Tulis dulu rencana section-nya: satu baris per section berisi judul, komponen, dan foto. Pastikan tidak ada komponen yang berulang.
+4. Bangun dari komponen yang ada, lalu pindahkan teksnya ke `content/`.
+5. Ambil tangkapan layar di 375 px dan 1386 px, periksa dengan daftar di `DESIGN.md`, perbaiki, lalu ulangi sampai lolos.
+6. Tulis di PR: kalimat baru yang perlu dicek pengurus, dan foto atau data yang belum ada.
+
+Boleh mengubah susunan dan komponen halaman secara total. Yang tidak boleh hilang adalah faktanya.
 
 ## Stack
 
@@ -19,6 +32,8 @@ Konteks proyek dan alasan keputusan ada di `openspec/config.yaml` dan folder `op
 ```
 app/<route>/                satu halaman = satu folder
 app/<route>/_components/    komponen yang hanya dipakai halaman itu
+app/globals.css             token warna, header, dan menu
+app/ui.css                  gaya komponen bersama
 app/home.css                gerak dan cahaya khusus beranda
 components/ui/              komponen dasar bersama
 components/cards/           card konten bersama (agenda, kabar, infak, layanan, dll.)
@@ -35,7 +50,7 @@ openspec/                   konteks proyek, spec, dan change
 1. **Server Component adalah default.** Pakai `"use client"` hanya untuk bagian yang benar-benar interaktif (misalnya menu mobile), dan buat sekecil mungkin.
 2. **Teks konten tidak ditulis di JSX.** Informasi tentang MSU disimpan di `content/`, lalu komponen menerimanya lewat props. Label antarmuka kecil seperti "Buka menu" boleh tetap di komponen.
 3. **Bentuk data siap CMS.** Tipe di `content/` dibuat datar seperti dokumen Sanity: punya `slug` kalau ada halaman detail, gambar berupa `{ src, alt }`, tanggal berupa string ISO. Nanti yang diganti cukup sumber datanya.
-4. **Warna, font, dan radius hanya dari design tokens** di `app/globals.css`. Jangan menulis hex atau nilai acak di komponen. Kalau butuh token baru, tambahkan lewat PR terpisah.
+4. **Warna, font, dan radius hanya dari design tokens** di `app/globals.css`. Jangan menulis hex atau nilai acak di komponen. Gradasi dan cahaya milik komponen bersama ada di `app/ui.css`. Kalau butuh token baru, tambahkan lewat PR terpisah.
 5. **Cek `components/ui/`, `components/cards/`, `components/icons/`, dan `/komponen` sebelum membuat komponen.** Jangan membuat versi Button, Card, atau ikon sendiri, dan jangan memasang library ikon.
 6. **App lain cukup lewat link** di `content/apps.ts`. Tidak ada database bersama dan tidak ada panggilan API ke app lain.
 7. **Butuh change OpenSpec yang disetujui** sebelum menambah API route, server action, database, auth, state library, atau library UI (shadcn, MUI, dan sejenisnya).
@@ -83,7 +98,7 @@ npx openspec archive <nama>                          # setelah PR di-merge
 ## Sebelum membuka PR
 
 - `npm run lint` dan `npm run build` lolos.
-- Cek tampilan di lebar 375 px (HP) dan 1280 px (desktop).
+- Cek tampilan di lebar 375 px (HP) dan 1386 px (laptop).
 - Body PR berisi: masalahnya apa, apa yang diubah dan bagaimana caranya, screenshot HP dan desktop, cara mengetes, dan `Closes #N` kalau ada issue. Tulis ringkas dengan bahasa manusia.
 
 ## Dokumentasi

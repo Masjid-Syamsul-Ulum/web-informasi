@@ -4,7 +4,7 @@ type LogoStripProps = {
   logos: { src: string; alt: string; width: number; height: number }[];
 };
 
-// Deretan logo wajihah atau mitra. Abu-abu, berwarna saat hover.
+/** Deretan logo lembaga atau mitra. Abu-abu, berwarna saat disentuh. Tanpa tulisan di bawah logo. */
 export function LogoStrip({ logos }: LogoStripProps) {
   return (
     <ul className="flex flex-wrap items-center justify-center gap-x-12 gap-y-8">

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { IconDonation, IconLocation } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
 import { closing, hero } from "@/content/home";
 
@@ -13,7 +14,7 @@ function Letters({ text, from }: { text: string; from: number }) {
 
 export function Closing() {
   return (
-    <section data-tone="green" data-scene className="scene closing">
+    <section data-dark data-scene className="scene closing">
       <span id="lokasi" className="scene-anchor" />
       <div className="scene-stage scene-dissolve">
         <div className="absolute inset-0">
@@ -32,10 +33,10 @@ export function Closing() {
           <div className="mt-8 flex flex-wrap items-center justify-between gap-6">
             <p className="text-lg text-white/80">{closing.description}</p>
             <div className="flex flex-wrap gap-3">
-              <Button href={hero.route.href} variant="ghost">
+              <Button href={hero.route.href} variant="ghost" icon={IconLocation}>
                 {hero.route.label}
               </Button>
-              <Button href={closing.infak.href} variant="gold">
+              <Button href={closing.infak.href} variant="gold" icon={IconDonation}>
                 {closing.infak.label}
               </Button>
             </div>
