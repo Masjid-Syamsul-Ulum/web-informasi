@@ -289,8 +289,27 @@
   translate: -50% 0;
 }
 
+/* Gedung tersingkap dengan menggeser penutupnya, bukan dengan menganimasikan clip-path atau mask.
+   Dengan transform, browser cukup melukis gedung sekali. */
+.origin-cover {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+
+  & > div {
+    position: absolute;
+    inset: 0;
+  }
+}
+
+/* Lebih tinggi dari gedungnya, supaya tepi lembut penutupnya lewat seluruhnya */
 .origin-day {
-  mask: linear-gradient(#000 46%, transparent 54%) 0 0 / 100% 220% no-repeat;
+  bottom: -20%;
+  mask: linear-gradient(#000 84.4%, transparent 99%);
+
+  & > div {
+    bottom: calc(100% / 6);
+  }
 }
 
 .origin-art {
@@ -338,8 +357,8 @@
     .origin-sun,
     .origin-room,
     .origin-pillars > rect,
-    .origin-dusk,
-    .origin-day,
+    .origin-cover,
+    .origin-cover > div,
     .origin-digit > span,
     .origin-steps > li {
       animation-timing-function: linear;
@@ -368,12 +387,29 @@
       animation-range: contain calc(var(--story) * (0.2 + var(--i) * 0.022)) contain calc(var(--story) * (0.34 + var(--i) * 0.022));
     }
 
-    .origin-dusk {
-      animation-name: build;
+    .origin-cover,
+    .origin-cover > div {
+      animation-name: uncover;
     }
 
-    .origin-day {
-      animation-name: daylight;
+    .origin-dusk,
+    .origin-dusk > div {
+      --from: 100%;
+      animation-range: contain calc(var(--story) * 0.47) contain calc(var(--story) * 0.651);
+    }
+
+    .origin-dusk > div {
+      --from: -100%;
+    }
+
+    .origin-day,
+    .origin-day > div {
+      --from: -100%;
+      animation-range: contain calc(var(--story) * 0.66) contain calc(var(--story) * 0.92);
+    }
+
+    .origin-day > div {
+      --from: 120%;
     }
 
     .origin-year {
@@ -460,27 +496,9 @@
   }
 }
 
-@keyframes build {
-  0%,
-  47% {
-    clip-path: inset(100% -5% 0);
-  }
-
-  66%,
-  100% {
-    clip-path: inset(-5% -5% 0);
-  }
-}
-
-@keyframes daylight {
-  0%,
-  66% {
-    mask-position: 0 100%;
-  }
-
-  92%,
-  100% {
-    mask-position: 0 0;
+@keyframes uncover {
+  from {
+    transform: translateY(var(--from));
   }
 }
 

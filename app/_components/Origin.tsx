@@ -16,13 +16,16 @@ const PILLARS = [
   { x: 2141, i: 2 },
 ];
 
+// Pembungkus luar adalah penutup yang bergeser, isinya bergeser berlawanan sehingga gedungnya tampak diam (lihat home.css).
 function Building({ className }: { className: string }) {
   return (
-    <div className={`absolute inset-0 ${className}`}>
-      <svg viewBox="0 0 2632 1394" className="origin-art">
-        <path d={SILHOUETTE} fill="var(--wall)" />
-      </svg>
-      <BuildingLine />
+    <div className={`origin-cover ${className}`}>
+      <div>
+        <svg viewBox="0 0 2632 1394" className="origin-art">
+          <path d={SILHOUETTE} fill="var(--wall)" />
+        </svg>
+        <BuildingLine />
+      </div>
     </div>
   );
 }
