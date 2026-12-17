@@ -36,6 +36,13 @@ vec2 surface(vec2 uv) {
 
 void main() {
   vec2 uv = vUv * uCover.xy + uCover.zw;
+
+  // Langit dan atap: tidak ada air atau lampu, jadi tidak perlu dihitung
+  if (uv.y < 0.36) {
+    gl_FragColor = vec4(0.0);
+    return;
+  }
+
   vec2 p = surface(uv);
 
   vec2 slope = vec2(
@@ -43,7 +50,7 @@ void main() {
     sin(p.x * 1.7 + p.y * 3.1 - uTime * 1.2)
   ) * 0.05;
 
-  for (int i = 0; i < ${MAX_DROPS}; i++) {
+  if (uv.y > H) for (int i = 0; i < ${MAX_DROPS}; i++) {
     vec4 drop = uDrops[i];
     float t = uTime - drop.z;
     if (t < 0.0 || t > ${DROP_LIFE.toFixed(1)}) continue;
@@ -114,6 +121,9 @@ export function WaterRipple({ focusX, focusY }: { focusX: number; focusY: number
     let visible = false;
     let mounted = true;
     let nextIdleDrop = 2;
+    let drawn = 0;
+    // Layar sentuh cukup 30 gambar per detik, yang memakai kursor 60. Layar 120 Hz tidak ikut menggandakan beban
+    const interval = matchMedia("(pointer: coarse)").matches ? 0.03 : 0.015;
 
     const addDrop = (x: number, y: number, strength: number) => {
       if (y < HORIZON + 0.03) return;
@@ -139,7 +149,10 @@ export function WaterRipple({ focusX, focusY }: { focusX: number; focusY: number
     const draw = () => {
       frame = 0;
       if (!visible) return;
+      frame = requestAnimationFrame(draw);
       const t = now();
+      if (t - drawn < interval) return;
+      drawn = t;
       if (t > nextIdleDrop) {
         addDrop(0.25 + Math.random() * 0.5, 0.64 + Math.random() * 0.2, 0.7);
         nextIdleDrop = t + 2.5 + Math.random() * 3;
@@ -147,7 +160,6 @@ export function WaterRipple({ focusX, focusY }: { focusX: number; focusY: number
       gl.uniform1f(uTime, t);
       gl.uniform4fv(uDrops, drops);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
-      frame = requestAnimationFrame(draw);
     };
 
     let last = { x: 0, y: 0 };

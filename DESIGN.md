@@ -9,7 +9,7 @@ Contoh hidup setiap komponen ada di `/komponen`. Kodenya di `app/komponen/page.t
 1. **Satu layar, satu visual, satu kalimat.** Judul paling banyak enam kata, penjelasan paling banyak 25 kata. Naskah panjang tetap ada, tetapi dibuka lewat "Baca lengkap".
 2. **Foto asli MSU jadi pemeran utama.** Besar, memenuhi layar, tanpa tempelan apa pun di atasnya selain judul. Bukan foto stok, bukan ilustrasi umum.
 3. **Dua suasana: malam dan siang.** Malam (`night`) untuk foto, ajakan, dan footer. Siang (`cream`) untuk membaca. Perpindahannya selalu lewat `Sky`, jadi tidak pernah ada potongan warna yang keras.
-4. **Gerak punya arti.** Lampu menandai pilihan, matahari menandai waktu, huruf menebal menandai sentuhan. Jangan membuat semua elemen muncul dari bawah.
+4. **Gerak punya arti.** Lampu menandai pilihan, matahari menandai waktu, huruf menebal menandai sentuhan. Jangan membuat semua elemen muncul dari bawah. Gerak yang mengikuti guliran hanya memakai `transform` dan `opacity`; `clip-path`, `mask`, dan `filter` membuat HP melukis ulang terus dan tersendat.
 5. **Minimalis, bukan polos.** Setiap section punya satu hal yang indah dilihat dan satu hal yang bereaksi saat disentuh.
 
 ## Susunan satu halaman

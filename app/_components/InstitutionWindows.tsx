@@ -10,11 +10,18 @@ import type { AutonomousBody } from "@/content/types";
 export function InstitutionWindows({ bodies, link }: { bodies: AutonomousBody[]; link: { label: string; href: string } }) {
   const ref = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(3);
-  const [inView, setInView] = useState(false);
+  // Belum diketahui sampai JavaScript jalan. Selama itu lampunya tetap menyala
+  const [inView, setInView] = useState<boolean>();
   const [touched, setTouched] = useState(false);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.3 });
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.intersectionRatio >= 0.3) setInView(true);
+        else if (!entry.isIntersecting) setInView(false);
+      },
+      { threshold: [0, 0.3] },
+    );
     observer.observe(ref.current!);
     return () => observer.disconnect();
   }, []);
@@ -32,7 +39,7 @@ export function InstitutionWindows({ bodies, link }: { bodies: AutonomousBody[];
 
   return (
     <>
-      <div ref={ref} data-floor={bodies[active].description ? 1 : 2} className="facade" style={{ "--lamp": inView ? active : -4 } as React.CSSProperties}>
+      <div ref={ref} data-floor={bodies[active].description ? 1 : 2} className="facade" style={{ "--lamp": inView === false ? -4 : active } as React.CSSProperties}>
         <div aria-hidden className="facade-wall" />
         <ul className="facade-windows">
           {bodies.map((body, i) => {
@@ -50,7 +57,7 @@ export function InstitutionWindows({ bodies, link }: { bodies: AutonomousBody[];
                   className="window"
                 >
                   <MsuWindow size={large ? "large" : "small"}>
-                    <Image src={body.logo.src} alt="" width={body.logo.width} height={body.logo.height} sizes="160px" className="window-logo" />
+                    <Image src={body.logo.src} alt="" width={body.logo.width} height={body.logo.height} sizes="(min-width: 48rem) 160px, 16vw" className="window-logo" />
                   </MsuWindow>
                 </button>
               </li>
