@@ -5,6 +5,7 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { apps } from "@/content/apps";
 import { navigation } from "@/content/navigation";
 import { site } from "@/content/site";
+import { SmoothScroll } from "./_components/SmoothScroll";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -26,6 +27,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="id" data-scroll-behavior="smooth" className={`${jakarta.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-cream font-sans text-ink">
+        <SmoothScroll />
         <SiteHeader siteName={site.name} items={navigation} />
         <main className="flex-1 [&>section:first-child:not([data-hero])]:pt-36 sm:[&>section:first-child:not([data-hero])]:pt-44">{children}</main>
         <SiteFooter site={site} navigation={navigation} apps={apps} />
