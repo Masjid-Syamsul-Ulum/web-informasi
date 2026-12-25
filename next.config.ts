@@ -1,9 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Hasil build berupa file statis di folder out/.
+  output: "export",
+  // Situs statis tidak punya server untuk mengubah ukuran gambar.
+  images: { unoptimized: true },
   turbopack: {
     rules: {
       "*.css": {
