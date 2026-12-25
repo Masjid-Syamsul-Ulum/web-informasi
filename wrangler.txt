@@ -1,0 +1,10 @@
+{
+  // Samakan dengan nama Worker di dashboard Cloudflare.
+  "name": "web-informasi",
+  "compatibility_date": "2026-12-01",
+  // Situs statis: tidak ada kode server, cukup kirim isi folder out/.
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  }
+}
